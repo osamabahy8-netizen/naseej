@@ -50,3 +50,23 @@ test("nominal propeller-to-guard and adjacent-guard clearances are positive", ()
   assert.ok(report.nominalAdjacentGuardGap > 7.5 && report.nominalAdjacentGuardGap < 7.6);
   assert.match(report.clearanceBasis, /Nominal 2D/);
 });
+
+test("selected F411 AIO footprint fits the nominal central body envelope", () => {
+  const report = api.validateParts(api.buildParts());
+  assert.equal(report.flightController.model, "GEPRC TAKER F411-12A-E 1~2S AIO");
+  assert.equal(report.flightController.boardWidth, 30.5);
+  assert.equal(report.flightController.boardDepth, 30.5);
+  assert.equal(report.flightController.mountingPatternX, 25.5);
+  assert.equal(report.flightController.mountingPatternZ, 25.5);
+  assert.equal(report.flightController.mountingHole, "M2");
+  assert.equal(report.flightControllerFootprintFit.nominalFootprintFitsBody, true);
+  assert.equal(report.flightControllerFootprintFit.bodyWidthMarginEachSide, 1.75);
+  assert.equal(report.flightControllerFootprintFit.bodyDepthMarginEachEnd, 6.25);
+  assert.equal(report.flightControllerFootprintFit.mountingHolesImplemented, false);
+});
+
+test("1103 motor mounting pattern remains blocked until exact SKU drawing is confirmed", () => {
+  assert.equal(api.SPEC.motorMount.status, "blocked");
+  assert.equal(api.SPEC.motorMount.pattern, null);
+  assert.match(api.SPEC.motorKVStatus, /unverified/);
+});
