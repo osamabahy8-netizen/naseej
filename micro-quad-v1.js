@@ -94,7 +94,7 @@
       partCount: list.length,
       motorCount: count("motor-"),
       ductCount: count("duct-"),
-      propellerBladeCount: count("prop-"),
+      propellerBladeCount: list.filter((part) => part.id.indexOf("mq1-prop-") === 0 && part.id.indexOf("mq1-prop-hub-") !== 0).length,
       uniqueIds: new Set(list.map((part) => part.id)).size === list.length,
       units: SPEC.units,
       diagonalMotorSpacing: SPEC.diagonalMotorSpacing
