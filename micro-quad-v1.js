@@ -30,6 +30,7 @@
       weight: 4.2,
       sourceStatus: "manufacturer-published dimensions; thickness and component keep-out not yet confirmed"
     }),
+    batteryEnvelope: Object.freeze({ status: "not selected", dimensionsMm: null, placementMm: null }),
     motorCount: 4,
     propellerBlades: 3,
     nominalBladeToGuardClearance: (42.5 - 40) / 2,
@@ -70,6 +71,24 @@
         {material:"عمود تثبيت — مرجع",profile:"مركز إلى مركز 25.5 مم",
          componentSpec:"قطر العمود وارتفاعه ومسمار M2 افتراضات تصميمية؛ يلزم مطابقة العتاد الفعلي"});
     });
+    const battery = opts.batteryEnvelope;
+    const validBatteryEnvelope = battery &&
+      [battery.width,battery.height,battery.depth,battery.x,battery.y,battery.z].every(Number.isFinite) &&
+      battery.width > 0 && battery.height > 0 && battery.depth > 0;
+    if (validBatteryEnvelope) {
+      add("battery-envelope", "غلاف أبعاد البطارية — قابل للتعديل", "box",
+        battery.x, battery.y, battery.z, battery.width, battery.height, battery.depth, "#d49a35",
+        { material: "كتلة مرجعية شفافة/تمثيلية", profile: "Battery envelope supplied by caller in mm",
+          componentSpec: "أبعاد وموضع أدخلهما المستخدم؛ لا يمثلان بطارية مختارة أو مثبتة" });
+      add("battery-strap-front", "مجرى سير تثبيت البطارية الأمامي", "box",
+        battery.x, battery.y + battery.height / 2 + 1, battery.z - battery.depth * .28,
+        battery.width + 4, 1.5, 2, "#c4a76c",
+        { componentSpec: "مجرى بصري قابل للتعديل؛ لم يعتمد ميكانيكيًا" });
+      add("battery-strap-rear", "مجرى سير تثبيت البطارية الخلفي", "box",
+        battery.x, battery.y + battery.height / 2 + 1, battery.z + battery.depth * .28,
+        battery.width + 4, 1.5, 2, "#c4a76c",
+        { componentSpec: "مجرى بصري قابل للتعديل؛ لم يعتمد ميكانيكيًا" });
+    }
     positions.forEach(p=>{
       const angle=Math.atan2(p.z,p.x)*180/Math.PI;
       add("arm-"+p.key,"ذراع انسيابي "+p.key,"micro-arm",p.x*.50,-1.5,p.z*.50,43,5.5,8,frameColor,
@@ -112,6 +131,7 @@
       nominalBladeToGuardClearance: SPEC.nominalBladeToGuardClearance,
       nominalAdjacentGuardGap: SPEC.nominalAdjacentGuardGap,
       clearanceBasis: "Nominal 2D circular-envelope calculation only; excludes runout, flex, manufacturing tolerance and dynamic deflection",
+      batteryEnvelope: validBatteryEnvelope ? { modeled: true, dimensionsMm: [battery.width, battery.height, battery.depth], placementMm: [battery.x, battery.y, battery.z] } : { modeled: false, status: "not selected; supply width, height, depth, x, y and z in mm" },
       flightController: Object.assign({}, SPEC.flightController),
       flightControllerFootprintFit: {
         bodyWidthMarginEachSide: (34 - SPEC.flightController.boardWidth) / 2,
