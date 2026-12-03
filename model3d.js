@@ -206,7 +206,11 @@
       const ring=new THREE.TorusGeometry(radius*.79,Math.max(1,radius*.045),8,40);add(ring,partMaterial("#303b47",.12,.78),x,y+h/2,z,0,Math.PI/2,0);
     }else{
       let geometry;
-      if(o.type==="cylinder")geometry=new THREE.CylinderGeometry(Math.max(1,Math.min(w,d)/2),Math.max(1,Math.min(w,d)/2),h,48,1,false);
+      if(o.type==="torus"){
+        const tube=Math.max(.35,h/2),radius=Math.max(1,Math.min(w,d)/2-tube);
+        geometry=new THREE.TorusGeometry(radius,tube,12,64);
+        geometry.rotateX(Math.PI/2);
+      }else if(o.type==="cylinder")geometry=new THREE.CylinderGeometry(Math.max(1,Math.min(w,d)/2),Math.max(1,Math.min(w,d)/2),h,48,1,false);
       else geometry=new THREE.BoxGeometry(w,h,d,1,1,1);
       add(geometry,partMaterial(o.color||"#c49a55",.58,.27),x,y+h/2,z,(Number(o.rx)||0)*Math.PI/180,(Number(o.ry)||0)*Math.PI/180,(Number(o.rz)||0)*Math.PI/180);
     }
