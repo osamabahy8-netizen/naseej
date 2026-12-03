@@ -104,3 +104,13 @@ test("invalid battery envelope is ignored rather than rendered as fabricated dim
   const parts = api.buildParts({ batteryEnvelope: { width: 0, height: 7, depth: 28, x: 0, y: 0, z: 0 } });
   assert.equal(parts.some((part) => part.id === "mq1-battery-envelope"), false);
 });
+
+test("F411 board assembly includes four visual washers and screw heads", () => {
+  const parts = api.buildParts();
+  const report = api.validateParts(parts);
+  assert.equal(report.flightControllerMount.standoffCount, 4);
+  assert.equal(report.flightControllerMount.washerCount, 4);
+  assert.equal(report.flightControllerMount.screwHeadCount, 4);
+  assert.equal(parts.filter((part) => /^mq1-fc-washer-[1-4]$/.test(part.id)).length, 4);
+  assert.equal(parts.filter((part) => /^mq1-fc-screw-head-[1-4]$/.test(part.id)).length, 4);
+});
