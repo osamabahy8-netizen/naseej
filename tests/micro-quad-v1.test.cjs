@@ -13,6 +13,7 @@ test("Micro Quad V1 exposes the documented reference dimensions", () => {
   assert.ok(api);
   assert.equal(api.SPEC.diagonalMotorSpacing, 75);
   assert.equal(api.SPEC.propellerDiameter, 40);
+  assert.equal(api.SPEC.propellerBlades, 3);
   assert.equal(api.SPEC.motorCount, 4);
 });
 
@@ -21,7 +22,7 @@ test("builder creates four motors, four ducts, and sixteen independent propeller
   const report = api.validateParts(parts);
   assert.equal(report.motorCount, 4);
   assert.equal(report.ductCount, 4);
-  assert.equal(report.propellerBladeCount, 16);
+  assert.equal(report.propellerBladeCount, 12);
   assert.equal(report.uniqueIds, true);
 });
 
@@ -37,5 +38,8 @@ test("motor centers preserve 75 mm diagonal spacing", () => {
 test("ducts are represented as rings and electronics are deliberately omitted", () => {
   const parts = api.buildParts();
   assert.equal(parts.filter((part) => part.type === "torus").length, 4);
+  assert.equal(parts.filter((part) => part.type === "micro-arm").length, 4);
+  assert.equal(parts.filter((part) => part.type === "micro-body").length, 2);
+  assert.equal(parts.filter((part) => part.id.startsWith("mq1-motor-pad-")).length, 4);
   assert.equal(parts.some((part) => /F4|بطارية|مستقبل/.test(part.label)), false);
 });
