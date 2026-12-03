@@ -206,6 +206,18 @@
       const ring=new THREE.TorusGeometry(radius*.79,Math.max(1,radius*.045),8,40);add(ring,partMaterial("#303b47",.12,.78),x,y+h/2,z,0,Math.PI/2,0);
     }else{
       let geometry;
+      if(o.type==="micro-body"){
+        geometry=roundedBodyGeometry(w,d,h);
+      }else if(o.type==="micro-arm"){
+        geometry=extrudedPlanform(w,d,h,Math.max(1,w*.16));
+      }else if(o.type==="micro-blade"){
+        const shape=new THREE.Shape();
+        shape.moveTo(-1.8,2);shape.quadraticCurveTo(-2.2,8,-1.15,17);
+        shape.quadraticCurveTo(-.7,20,.15,20);shape.quadraticCurveTo(1.15,16,1.55,8);
+        shape.quadraticCurveTo(1.9,3,1.8,2);shape.closePath();
+        geometry=new THREE.ExtrudeGeometry(shape,{depth:Math.max(.7,h),bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:.35,bevelThickness:.25,curveSegments:8});
+        geometry.translate(0,0,-Math.max(.7,h)/2);geometry.rotateX(Math.PI/2);
+      }else
       if(o.type==="torus"){
         const tube=Math.max(.35,h/2),radius=Math.max(1,Math.min(w,d)/2-tube);
         geometry=new THREE.TorusGeometry(radius,tube,12,64);
