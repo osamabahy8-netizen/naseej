@@ -71,6 +71,14 @@
         {material:"عمود تثبيت — مرجع",profile:"مركز إلى مركز 25.5 مم",
          componentSpec:"قطر العمود وارتفاعه ومسمار M2 افتراضات تصميمية؛ يلزم مطابقة العتاد الفعلي"});
     });
+    [[-1,-1],[1,-1],[-1,1],[1,1]].forEach((v,i)=>{
+      add("fc-washer-"+(i+1),"حلقة تثبيت لوحة F4 "+(i+1),"torus",
+        v[0]*fcHalfPattern,9.45,v[1]*fcHalfPattern,4.4,.7,4.4,"#d4b477",
+        {material:"حلقة معدنية — تمثيل بصري",componentSpec:"فتحة الحلقة وقطرها افتراضيان؛ لا تمثل مسمارًا معتمدًا"});
+      add("fc-screw-head-"+(i+1),"رأس مسمار لوحة F4 "+(i+1),"cylinder",
+        v[0]*fcHalfPattern,10.05,v[1]*fcHalfPattern,2.8,1.1,2.8,"#aeb9c5",
+        {material:"معدن — تمثيل بصري",componentSpec:"رأس M2 تمثيلي؛ الطول ونوع الرأس غير محددين"});
+    });
     const battery = opts.batteryEnvelope;
     const validBatteryEnvelope = battery &&
       [battery.width,battery.height,battery.depth,battery.x,battery.y,battery.z].every(Number.isFinite) &&
@@ -144,7 +152,7 @@
         modeled: true,
         boardEnvelopeMm: [SPEC.flightController.boardWidth, 30.5, SPEC.flightController.boardDepth],
         mountingPatternMm: [SPEC.flightController.mountingPatternX, SPEC.flightController.mountingPatternZ],
-        standoffCount: list.filter((part) => /^mq1-fc-standoff-[1-4]$/.test(part.id)).length,
+        standoffCount: list.filter((part) => /^mq1-fc-standoff-[1-4]$/.test(part.id)).length,\n        washerCount: list.filter((part) => /^mq1-fc-washer-[1-4]$/.test(part.id)).length,\n        screwHeadCount: list.filter((part) => /^mq1-fc-screw-head-[1-4]$/.test(part.id)).length,
         hardwareStatus: "provisional; confirm PCB thickness, actual M2 hardware and connector clearance"
       }
     };
