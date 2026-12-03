@@ -15,7 +15,7 @@
     motorCount: 4,
     propellerBlades: 3,
     nominalBladeToGuardClearance: (42.5 - 40) / 2,
-    nominalAdjacentGuardGap: Math.sqrt(2) * (75 / Math.sqrt(2)) - 45.5
+    nominalAdjacentGuardGap: 2 * (75 / Math.sqrt(2) / 2) - 45.5
   });
 
   function buildParts(options) {
