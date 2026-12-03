@@ -70,3 +70,14 @@ test("1103 motor mounting pattern remains blocked until exact SKU drawing is con
   assert.equal(api.SPEC.motorMount.pattern, null);
   assert.match(api.SPEC.motorKVStatus, /unverified/);
 });
+
+test("F411 AIO board envelope and provisional four-point standoffs are present", () => {
+  const parts = api.buildParts();
+  const report = api.validateParts(parts);
+  assert.equal(parts.filter((part) => part.id === "mq1-fc-pcb").length, 1);
+  assert.equal(report.flightControllerMount.modeled, true);
+  assert.equal(report.flightControllerMount.standoffCount, 4);
+  assert.deepEqual(report.flightControllerMount.boardEnvelopeMm, [30.5, 30.5, 30.5]);
+  assert.deepEqual(report.flightControllerMount.mountingPatternMm, [25.5, 25.5]);
+  assert.match(report.flightControllerMount.hardwareStatus, /provisional/);
+});
