@@ -81,3 +81,26 @@ test("F411 AIO board envelope and provisional four-point standoffs are present",
   assert.deepEqual(report.flightControllerMount.mountingPatternMm, [25.5, 25.5]);
   assert.match(report.flightControllerMount.hardwareStatus, /provisional/);
 });
+
+test("battery envelope is omitted until real dimensions and placement are supplied", () => {
+  const parts = api.buildParts();
+  const report = api.validateParts(parts);
+  assert.equal(report.batteryEnvelope.modeled, false);
+  assert.equal(parts.some((part) => part.id === "mq1-battery-envelope"), false);
+});
+
+test("battery envelope can be added parametrically without inventing a battery SKU", () => {
+  const envelope = { width: 20, height: 7, depth: 28, x: 0, y: 17, z: 0 };
+  const parts = api.buildParts({ batteryEnvelope: envelope });
+  const report = api.validateParts(parts);
+  const battery = parts.find((part) => part.id === "mq1-battery-envelope");
+  assert.ok(battery);
+  assert.deepEqual([battery.w, battery.h, battery.d], [20, 7, 28]);
+  assert.deepEqual(report.batteryEnvelope.dimensionsMm, [20, 7, 28]);
+  assert.equal(parts.filter((part) => /^mq1-battery-strap-/.test(part.id)).length, 2);
+});
+
+test("invalid battery envelope is ignored rather than rendered as fabricated dimensions", () => {
+  const parts = api.buildParts({ batteryEnvelope: { width: 0, height: 7, depth: 28, x: 0, y: 0, z: 0 } });
+  assert.equal(parts.some((part) => part.id === "mq1-battery-envelope"), false);
+});
