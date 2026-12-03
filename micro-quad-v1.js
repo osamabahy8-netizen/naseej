@@ -59,6 +59,17 @@
       {material:"مركب/بوليمر قيد الاختيار",componentSpec:"غلاف مرجعي؛ أبعاد لوحة F4 والبطارية لم تثبت"});
     add("body-top","غطاء الجسم العلوي","micro-body",0,7,0,30,3,38,"#34485b",
       {material:"غطاء قابل للفك",componentSpec:"غطاء بصري؛ نقاط التثبيت غير محددة"});
+    // Flight-controller envelope and standoff layout. PCB thickness remains provisional.
+    add("fc-pcb","لوحة الطيران GEPRC F411 AIO","box",0,8.5,0,30.5,1.6,30.5,"#176b58",
+      {material:"PCB — envelope reference",profile:"30.5 x 30.5 mm; 25.5 x 25.5 mm M2 pattern",
+       componentSpec:"المسقط والأبعاد الخارجية حسب بيانات الشركة؛ سماكة 1.6 مم افتراض تمثيلي يحتاج تأكيد"});
+    const fcHalfPattern=SPEC.flightController.mountingPatternX/2;
+    [[-1,-1],[1,-1],[-1,1],[1,1]].forEach((v,i)=>{
+      add("fc-standoff-"+(i+1),"عمود تثبيت لوحة F4 "+(i+1),"cylinder",
+        v[0]*fcHalfPattern,6.8,v[1]*fcHalfPattern,3.2,3.4,3.2,"#c4a76c",
+        {material:"عمود تثبيت — مرجع",profile:"مركز إلى مركز 25.5 مم",
+         componentSpec:"قطر العمود وارتفاعه ومسمار M2 افتراضات تصميمية؛ يلزم مطابقة العتاد الفعلي"});
+    });
     positions.forEach(p=>{
       const angle=Math.atan2(p.z,p.x)*180/Math.PI;
       add("arm-"+p.key,"ذراع انسيابي "+p.key,"micro-arm",p.x*.50,-1.5,p.z*.50,43,5.5,8,frameColor,
@@ -108,7 +119,14 @@
         nominalFootprintFitsBody: SPEC.flightController.boardWidth <= 34 && SPEC.flightController.boardDepth <= 43,
         mountingHolesImplemented: false
       },
-      motorMountStatus: SPEC.motorMount.status
+      motorMountStatus: SPEC.motorMount.status,
+      flightControllerMount: {
+        modeled: true,
+        boardEnvelopeMm: [SPEC.flightController.boardWidth, 30.5, SPEC.flightController.boardDepth],
+        mountingPatternMm: [SPEC.flightController.mountingPatternX, SPEC.flightController.mountingPatternZ],
+        standoffCount: list.filter((part) => /^mq1-fc-standoff-[1-4]$/.test(part.id)).length,
+        hardwareStatus: "provisional; confirm PCB thickness, actual M2 hardware and connector clearance"
+      }
     };
   }
 
