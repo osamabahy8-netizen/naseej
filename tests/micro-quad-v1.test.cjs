@@ -77,7 +77,7 @@ test("F411 AIO board envelope and provisional four-point standoffs are present",
   assert.equal(parts.filter((part) => part.id === "mq1-fc-pcb").length, 1);
   assert.equal(report.flightControllerMount.modeled, true);
   assert.equal(report.flightControllerMount.standoffCount, 4);
-  assert.deepEqual(report.flightControllerMount.boardEnvelopeMm, [30.5, 30.5, 30.5]);
+  assert.deepEqual(report.flightControllerMount.boardEnvelopeMm, [30.5, 1.6, 30.5]);
   assert.deepEqual(report.flightControllerMount.mountingPatternMm, [25.5, 25.5]);
   assert.match(report.flightControllerMount.hardwareStatus, /provisional/);
 });
