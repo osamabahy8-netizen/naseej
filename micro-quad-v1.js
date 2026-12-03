@@ -131,7 +131,7 @@
       nominalBladeToGuardClearance: SPEC.nominalBladeToGuardClearance,
       nominalAdjacentGuardGap: SPEC.nominalAdjacentGuardGap,
       clearanceBasis: "Nominal 2D circular-envelope calculation only; excludes runout, flex, manufacturing tolerance and dynamic deflection",
-      batteryEnvelope: validBatteryEnvelope ? { modeled: true, dimensionsMm: [battery.width, battery.height, battery.depth], placementMm: [battery.x, battery.y, battery.z] } : { modeled: false, status: "not selected; supply width, height, depth, x, y and z in mm" },
+      batteryEnvelope: (() => { const batteryPart = list.find((part) => part.id === "mq1-battery-envelope"); return batteryPart ? { modeled: true, dimensionsMm: [batteryPart.w, batteryPart.h, batteryPart.d], placementMm: [batteryPart.x, batteryPart.y, batteryPart.z] } : { modeled: false, status: "not selected; supply width, height, depth, x, y and z in mm" }; })(),
       flightController: Object.assign({}, SPEC.flightController),
       flightControllerFootprintFit: {
         bodyWidthMarginEachSide: (34 - SPEC.flightController.boardWidth) / 2,
