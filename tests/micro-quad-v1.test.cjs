@@ -1,0 +1,41 @@
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+
+const source = fs.readFileSync(require("node:path").join(__dirname, "..", "micro-quad-v1.js"), "utf8");
+const context = { Math, Object, Array, Set };
+vm.runInNewContext(source, context, { filename: "micro-quad-v1.js" });
+const api = context.NaseejMicroQuadV1;
+
+test("Micro Quad V1 exposes the documented reference dimensions", () => {
+  assert.ok(api);
+  assert.equal(api.SPEC.diagonalMotorSpacing, 75);
+  assert.equal(api.SPEC.propellerDiameter, 40);
+  assert.equal(api.SPEC.motorCount, 4);
+});
+
+test("builder creates four motors, four ducts, and sixteen independent propeller blades", () => {
+  const parts = api.buildParts();
+  const report = api.validateParts(parts);
+  assert.equal(report.motorCount, 4);
+  assert.equal(report.ductCount, 4);
+  assert.equal(report.propellerBladeCount, 16);
+  assert.equal(report.uniqueIds, true);
+});
+
+test("motor centers preserve 75 mm diagonal spacing", () => {
+  const parts = api.buildParts();
+  const motors = parts.filter((part) => part.id.startsWith("mq1-motor-"));
+  assert.equal(motors.length, 4);
+  const a = motors[0], b = motors[3];
+  const distance = Math.hypot(a.x - b.x, a.z - b.z);
+  assert.ok(Math.abs(distance - 75) < 1e-9);
+});
+
+test("ducts are represented as rings and electronics are deliberately omitted", () => {
+  const parts = api.buildParts();
+  assert.equal(parts.filter((part) => part.type === "torus").length, 4);
+  assert.equal(parts.some((part) => /F4|بطارية|مستقبل/.test(part.label)), false);
+});
