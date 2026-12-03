@@ -17,7 +17,7 @@ test("Micro Quad V1 exposes the documented reference dimensions", () => {
   assert.equal(api.SPEC.motorCount, 4);
 });
 
-test("builder creates four motors, four ducts, and sixteen independent propeller blades", () => {
+test("builder creates four motors, four ducts, and twelve three-blade elements", () => {
   const parts = api.buildParts();
   const report = api.validateParts(parts);
   assert.equal(report.motorCount, 4);
@@ -28,7 +28,7 @@ test("builder creates four motors, four ducts, and sixteen independent propeller
 
 test("motor centers preserve 75 mm diagonal spacing", () => {
   const parts = api.buildParts();
-  const motors = parts.filter((part) => part.id.startsWith("mq1-motor-"));
+  const motors = parts.filter((part) => /^mq1-motor-(FL|FR|RL|RR)$/.test(part.id));
   assert.equal(motors.length, 4);
   const a = motors[0], b = motors[3];
   const distance = Math.hypot(a.x - b.x, a.z - b.z);
