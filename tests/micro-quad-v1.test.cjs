@@ -43,3 +43,10 @@ test("ducts are represented as rings and electronics are deliberately omitted", 
   assert.equal(parts.filter((part) => part.id.startsWith("mq1-motor-pad-")).length, 4);
   assert.equal(parts.some((part) => /F4|بطارية|مستقبل/.test(part.label)), false);
 });
+
+test("nominal propeller-to-guard and adjacent-guard clearances are positive", () => {
+  const report = api.validateParts(api.buildParts());
+  assert.equal(report.nominalBladeToGuardClearance, 1.25);
+  assert.ok(report.nominalAdjacentGuardGap > 7.5 && report.nominalAdjacentGuardGap < 7.6);
+  assert.match(report.clearanceBasis, /Nominal 2D/);
+});
