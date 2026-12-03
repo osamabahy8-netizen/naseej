@@ -13,7 +13,9 @@
     motor: "1103",
     motorKV: 11000,
     motorCount: 4,
-    propellerBlades: 3
+    propellerBlades: 3,
+    nominalBladeToGuardClearance: (42.5 - 40) / 2,
+    nominalAdjacentGuardGap: Math.sqrt(2) * (75 / Math.sqrt(2)) - 45.5
   });
 
   function buildParts(options) {
@@ -77,7 +79,10 @@
       propellerBladeCount: list.filter((part) => /^mq1-prop-(FL|FR|RL|RR)-[123]$/.test(part.id)).length,
       uniqueIds: new Set(list.map((part) => part.id)).size === list.length,
       units: SPEC.units,
-      diagonalMotorSpacing: SPEC.diagonalMotorSpacing
+      diagonalMotorSpacing: SPEC.diagonalMotorSpacing,
+      nominalBladeToGuardClearance: SPEC.nominalBladeToGuardClearance,
+      nominalAdjacentGuardGap: SPEC.nominalAdjacentGuardGap,
+      clearanceBasis: "Nominal 2D circular-envelope calculation only; excludes runout, flex, manufacturing tolerance and dynamic deflection"
     };
   }
 
