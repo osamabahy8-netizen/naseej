@@ -12,6 +12,24 @@
     ductWall: 1.5,
     motor: "1103",
     motorKV: 11000,
+    motorKVStatus: "unverified candidate value; not tied to a selected supplier SKU",
+    motorMount: Object.freeze({
+      status: "blocked",
+      pattern: null,
+      screw: null,
+      note: "1103 is a motor size class, not a universal mounting-hole specification"
+    }),
+    flightController: Object.freeze({
+      model: "GEPRC TAKER F411-12A-E 1~2S AIO",
+      boardWidth: 30.5,
+      boardDepth: 30.5,
+      boardThickness: null,
+      mountingPatternX: 25.5,
+      mountingPatternZ: 25.5,
+      mountingHole: "M2",
+      weight: 4.2,
+      sourceStatus: "manufacturer-published dimensions; thickness and component keep-out not yet confirmed"
+    }),
     motorCount: 4,
     propellerBlades: 3,
     nominalBladeToGuardClearance: (42.5 - 40) / 2,
@@ -82,7 +100,15 @@
       diagonalMotorSpacing: SPEC.diagonalMotorSpacing,
       nominalBladeToGuardClearance: SPEC.nominalBladeToGuardClearance,
       nominalAdjacentGuardGap: SPEC.nominalAdjacentGuardGap,
-      clearanceBasis: "Nominal 2D circular-envelope calculation only; excludes runout, flex, manufacturing tolerance and dynamic deflection"
+      clearanceBasis: "Nominal 2D circular-envelope calculation only; excludes runout, flex, manufacturing tolerance and dynamic deflection",
+      flightController: Object.assign({}, SPEC.flightController),
+      flightControllerFootprintFit: {
+        bodyWidthMarginEachSide: (34 - SPEC.flightController.boardWidth) / 2,
+        bodyDepthMarginEachEnd: (43 - SPEC.flightController.boardDepth) / 2,
+        nominalFootprintFitsBody: SPEC.flightController.boardWidth <= 34 && SPEC.flightController.boardDepth <= 43,
+        mountingHolesImplemented: false
+      },
+      motorMountStatus: SPEC.motorMount.status
     };
   }
 
