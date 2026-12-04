@@ -83,3 +83,8 @@ test("application and renderer JavaScript both parse without syntax errors", () 
   execFileSync(process.execPath, ["--check", path.join(__dirname, "..", "model3d.js")]);
   execFileSync(process.execPath, ["--check", path.join(__dirname, "..", "app.js")]);
 });
+
+test("Type B gondola shelf edges align with the two upright centerlines", () => {
+  assert.match(appSource, /\[i\],840,35,420,0,y,z/);
+  assert.match(appSource, /for\(const x of \[-400,400\]\)dynamic\.push\(make\("حامل رف جندولا"/);
+});
