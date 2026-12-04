@@ -154,7 +154,9 @@
         modeled: true,
         boardEnvelopeMm: [SPEC.flightController.boardWidth, 1.6, SPEC.flightController.boardDepth],
         mountingPatternMm: [SPEC.flightController.mountingPatternX, SPEC.flightController.mountingPatternZ],
-        standoffCount: list.filter((part) => /^mq1-fc-standoff-[1-4]$/.test(part.id)).length,\n        washerCount: list.filter((part) => /^mq1-fc-washer-[1-4]$/.test(part.id)).length,\n        screwHeadCount: list.filter((part) => /^mq1-fc-screw-head-[1-4]$/.test(part.id)).length,
+        standoffCount: list.filter((part) => /^mq1-fc-standoff-[1-4]$/.test(part.id)).length,
+        washerCount: list.filter((part) => /^mq1-fc-washer-[1-4]$/.test(part.id)).length,
+        screwHeadCount: list.filter((part) => /^mq1-fc-screw-head-[1-4]$/.test(part.id)).length,
         hardwareStatus: "provisional; confirm PCB thickness, actual M2 hardware and connector clearance"
       }
     };
