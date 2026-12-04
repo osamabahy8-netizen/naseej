@@ -1360,11 +1360,42 @@
     const finishColors={black:"#252a31",white:"#e8e8e4",chrome:"#aeb8c2",gold:"#c49a55",wood:"#9b7047",clear:"#a9d5df"};
     const vehicleTemplate=/سيارات ريموت|طائرات لاسلكية|هليكوبتر|مروحية|درون/.test(template.category+" "+template.name);
     const baseX=0;
-    const added=template.parts.map(part=>{
+    let added=template.parts.map(part=>{
       const [label,w,h,d,x,y,z,profile,material,quantity,componentSpec]=part;
       const chosenMaterial=materialOverride==="original"?material:materialOverride;
       return {id:uid(),type:/عجلة|إطار|محرك|عمود دوران/.test(label)?"cylinder":"box",label,w:Math.max(8,Math.round(w*scale)),h:Math.max(8,Math.round(h*scale)),d:Math.max(8,Math.round(d*scale)),x:baseX+x*scale,y:y*scale,z:z*scale,color:finishColors[finish]||"#c49a55",rx:0,ry:0,rz:0,material:chosenMaterial,profile,componentSpec:componentSpec||"",thickness:chosenMaterial==="خشب"?18:chosenMaterial==="أكريليك"?5:1.5,quantity,cutLength:Math.max(w,h,d)*scale,holeSpec:"غير محدد — يراجع حسب التصميم",weldSpec:"يحدد بعد مراجعة طريقة التصنيع",jointSpec:"وصلة مقترحة للمراجعة قبل التنفيذ",finish};
     });
+    if(template.id==="gondola"){
+      const widthMm=Math.max(600,Math.min(1800,Number($("standWidth").value)*10||900));
+      const heightMm=Math.max(900,Math.min(2400,Number($("standHeight").value)*10||1800));
+      const sideDepthMm=Math.max(250,Math.min(600,Number($("standDepth").value)*10||450));
+      const shelfCount=Math.max(1,Math.min(6,Math.round(Number($("shelfCount").value)||3)));
+      const doubleSided=$("standGondolaDoubleSided")?.checked!==false;
+      const sx=widthMm/885,sy=heightMm/1800,sz=sideDepthMm/420;
+      const make=(label,w,h,d,x,y,z,profile,material="حديد",color=finishColors[finish])=>({
+        id:uid(),type:"box",label,w:Math.max(2,w*sx),h:Math.max(2,h*sy),d:Math.max(2,d*sz),
+        x:x*sx,y:y*sy,z:z*sz,color,rx:0,ry:0,rz:0,
+        material:materialOverride==="original"?material:materialOverride,profile,thickness:1.5,
+        quantity:1,cutLength:Math.max(w*sx,h*sy,d*sz),holeSpec:"شقوق القائم مولدة هندسيًا؛ مقاس التثبيت يحتاج مطابقة الخطاف الفعلي",
+        weldSpec:"يحدد بعد اختيار الوصلة",jointSpec:"خطاف/رف داخل شق القائم — يلزم اختبار الخلوص والتثبيت",finish
+      });
+      const dynamic=[
+        make("قائم مثقب يمين",45,1800,45,420,0,0,"قائم مثقب — قطاع مجوف مشقوق"),
+        make("قائم مثقب يسار",45,1800,45,-420,0,0,"قائم مثقب — قطاع مجوف مشقوق"),
+        make("قاعدة قدم يمين",110,45,520,420,0,0,"قاعدة تثبيت جندولا"),
+        make("قاعدة قدم يسار",110,45,520,-420,0,0,"قاعدة تثبيت جندولا")
+      ];
+      const levels=Array.from({length:shelfCount},(_,i)=>shelfCount===1?heightMm*.48:heightMm*(.12+i*.72/(shelfCount-1)));
+      for(const side of (doubleSided?[-1,1]:[-1])){
+        for(let i=0;i<levels.length;i++){
+          const y=levels[i]/sy,z=side*240;
+          dynamic.push(make((side<0?"رف أمامي ":"رف خلفي ")+["سفلي","أوسط","علوي","رابع","خامس","سادس"][i],800,35,420,0,y,z,"رف سوبر ماركت مثني"));
+          for(const x of [-420,420])dynamic.push(make("حامل رف جندولا",32,90,36,x,y-45,z-side*205,"حامل رف جندولا"));
+        }
+        for(const x of [-420,420])dynamic.push(make("خطاف جندولا "+(side<0?"أمامي":"خلفي"),28,100,90,x,Math.max(80,levels[0]/sy-30),side*32,"خطاف جندولا"));
+      }
+      added=dynamic;
+    }
     const addAccessory=(label,w,h,d,x,y,z,profile,material,color=finishColors[finish])=>added.push({id:uid(),type:"box",label,w,h,d,x:baseX+x*scale,y:y*scale,z:z*scale,color,rx:0,ry:0,rz:0,material:materialOverride==="original"?material:materialOverride,profile,thickness:2,quantity:1,cutLength:Math.max(w,h,d)*scale,holeSpec:"يحدد بعد اختيار نظام التثبيت",weldSpec:"حسب طريقة الربط المختارة",jointSpec:"ملحق اختياري — يلزم مراجعة موضعه",finish}); 
     if($("standAddWheels").checked){
       const w=Math.max(55,Math.round(75*scale));
