@@ -98,6 +98,22 @@
     });
     const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(vertices,3));g.setIndex(indices);g.computeVertexNormals();return g;
   }
+  function hollowRectangularTubeGeometry(width,depth,length,wall){
+    const w=Math.max(4,width),d=Math.max(4,depth),t=Math.max(.8,Math.min(w,depth)*.08,Math.min(w,depth)*wall/Math.max(1,Math.min(w,depth)));
+    const shape=new THREE.Shape();
+    shape.moveTo(-w/2,-d/2);shape.lineTo(w/2,-d/2);shape.lineTo(w/2,d/2);shape.lineTo(-w/2,d/2);shape.closePath();
+    const hole=new THREE.Path();
+    hole.moveTo(-w/2+t,-d/2+t);hole.lineTo(-w/2+t,d/2-t);hole.lineTo(w/2-t,d/2-t);hole.lineTo(w/2-t,-d/2+t);hole.closePath();
+    shape.holes.push(hole);
+    const geometry=new THREE.ExtrudeGeometry(shape,{depth:Math.max(2,length),bevelEnabled:false,curveSegments:1});
+    geometry.translate(0,0,-Math.max(2,length)/2);
+    return geometry;
+  }
+  function orientTubeAlongLongestAxis(geometry,w,h,d){
+    if(h>=w&&h>=d)geometry.rotateX(-Math.PI/2);
+    else if(w>=h&&w>=d)geometry.rotateY(Math.PI/2);
+    return geometry;
+  }
   function roundedPanel(width,height,depth,radius){
     return new THREE.BoxGeometry(width,height,depth,2,2,1);
   }
@@ -156,6 +172,11 @@
       if(/جناح/.test(label)){
         const ribMat=partMaterial("#b8c7d3",.12,.6);
         for(let n=-2;n<=2;n++)add(new THREE.BoxGeometry(Math.max(2,w*.006),Math.max(2,h*.22),Math.max(3,d*.78)),ribMat,x+n*w*.16,y+h*.53,z);
+        // Separate trailing-edge control surface; derived from the wing envelope, not a flight-control specification.
+        const controlChord=Math.max(4,d*.17),controlSpan=w*.72;
+        add(new THREE.BoxGeometry(controlSpan,Math.max(2,h*.28),controlChord),partMaterial("#91a9bb",.32,.38),x,y+h*.52,z+d*.37);
+        const hinge=partMaterial("#263b4d",.45,.32);
+        add(new THREE.BoxGeometry(controlSpan,Math.max(1,h*.08),Math.max(1,d*.012)),hinge,x,y+h*.53,z+d*.275);
       }
     }else if(fin){
       const s=new THREE.Shape();s.moveTo(-w/2,-h/2);s.lineTo(w*.38,-h/2);s.lineTo(w*.18,h*.48);s.lineTo(-w*.12,h/2);s.closePath();
@@ -225,9 +246,20 @@
       for(let n=0;n<10;n++){const a=n*Math.PI/5;add(new THREE.BoxGeometry(width*1.12,Math.max(2,radius*.055),Math.max(2,radius*.085)),spokeMat,x,y+h/2+Math.cos(a)*radius*.38,z+Math.sin(a)*radius*.38,-a,0,0);}
       add(new THREE.CylinderGeometry(radius*.12,radius*.12,width*1.18,24),hubMat,x,y+h/2,z,0,0,Math.PI/2);
       const ring=new THREE.TorusGeometry(radius*.79,Math.max(1,radius*.045),8,40);add(ring,partMaterial("#303b47",.12,.78),x,y+h/2,z,0,Math.PI/2,0);
+      // Raised tread blocks are actual mesh geometry wrapped around the tire envelope.
+      const treadMat=partMaterial("#252d36",.04,.94);
+      for(let row=-1;row<=1;row++)for(let n=0;n<24;n++){
+        const a=n*Math.PI*2/24,offset=row*width*.29;
+        const block=new THREE.BoxGeometry(Math.max(2,width*.18),Math.max(2,radius*.105),Math.max(2,radius*.13));
+        add(block,treadMat,x+Math.cos(a)*radius*.965,y+h/2+offset,z+Math.sin(a)*radius*.965,-a,0,0);
+      }
     }else{
       let geometry;
-      if(o.type==="micro-body"){
+      if(/ماسورة مربعة|قطاع مربع|قطاع مستطيل|أنبوب مربع/i.test(profile)){
+        const wall=Math.max(.8,Number(o.thickness)||1.5);
+        geometry=orientTubeAlongLongestAxis(hollowRectangularTubeGeometry(w,d,Math.max(w,h,d),wall),w,h,d);
+        add(geometry,partMaterial(o.color||"#aeb8c2",.72,.28),x,y+h/2,z);
+      }else if(o.type==="micro-body"){
         geometry=roundedBodyGeometry(w,d,h);
       }else if(o.type==="micro-arm"){
         geometry=extrudedPlanform(w,d,h,Math.max(1,w*.16));
