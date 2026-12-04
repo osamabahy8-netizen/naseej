@@ -2004,6 +2004,7 @@
     $("exportModelManufacturingBtn").addEventListener("click",exportModelManufacturingReport);
     $("addStandModelTemplateBtn").addEventListener("click",()=>addStandModelTemplate(false));
     $("nativeProductSearch").addEventListener("input",renderNativeProductCatalog);
+    $("nativeProductFamily").addEventListener("change",renderNativeProductCatalog);
     $("phase2ProductInput").addEventListener("change",event=>{const file=event.target.files&&event.target.files[0];if(file)importPhase2ProductFile(file);event.target.value="";});
     $("addModelObjectBtn").addEventListener("click",modelProjectAddObject);
     $("saveModelObjectBtn").addEventListener("click",saveModelObjectEdits);
