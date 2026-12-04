@@ -540,6 +540,7 @@
     {id:"toycar-track",cat:"toycar",name:"مضمار ومرآب عربيات لعب",icon:"🛣️",size:"وحدات مضمار 300–1000 مم؛ يتغير حسب مساحة اللعب",material:"بلاستيك أو خشب + وصلات تعشيق",detail:"وحدات مستقيمة ومنحنيات ومنحدرات تتجمع وتتفك وتتوسع دون حواف حادة."},
     {id:"toyair-plane",cat:"toyair",name:"طائرة أطفال شراعية خفيفة",icon:"🛩️",size:"باع جناح 300–900 مم مرجعي حسب الوزن والخامة",material:"فوم خفيف أو بلاستيك مرن + أجزاء تقوية",detail:"نموذج تعليمي غير مزود بمحرك؛ نراجع مركز الثقل وحواف الجناح قبل التجربة."},
     {id:"toyair-rc",cat:"toyair",name:"طائرة أطفال تحكم عن بعد",icon:"✈️",size:"باع جناح 500–1200 مم كنطاق تصميم أولي",material:"فوم EPP/EPO + موتور ومروحة محمية + إلكترونيات",detail:"تصميم وحدات قابلة للاستبدال للجناح والذيل والهيكل؛ يلزم ضبط الوزن ومركز الثقل واختبارات طيران آمنة."},
+    {id:"toyair-micro-quad-v1",cat:"toyair",name:"Micro Quad V1 — درون 75 مم",icon:"🛸",size:"مسافة قطرية بين المحركات 75 مم؛ أبعاد الإطار الخارجية تقديرية",material:"إطار Micro Whoop + 4 محركات 1103 + مراوح 40 مم + مجاري حماية",detail:"نموذج هندسي أولي مستقل. الإلكترونيات مؤجلة حتى تأكيد أبعاد اللوحة والبطارية، ولا يمثل اعتمادًا للطيران أو التصنيع."},
     {id:"toyair-quad",cat:"toyair",name:"طائرة رباعية المراوح للأطفال",icon:"🚁",size:"فئة صغيرة بمراوح 2–3 بوصة؛ ارتفاع تشغيل تعليمي محدود",material:"إطار خفيف + 4 محركات بدون فرش + حواجز مراوح + متحكم",detail:"مشروع تطوير تدريجي: ثبات وتحكم يدوي، مستقبل 2.4 جيجاهرتز، بطارية محمية، وحواجز كاملة للمراوح؛ لا تُشغّل قرب الأشخاص."},
     {id:"toyair-quadguard",cat:"toyair",name:"هيكل وحواجز حماية للدرون",icon:"🛡️",size:"الأبعاد حسب قطر المروحة والمسافة بين المحركات",material:"بلاستيك مرن أو نايلون مطبوع ثلاثي الأبعاد",detail:"قطع منفصلة قابلة للاستبدال، تثبيت لا يلامس المروحة، وفحص الاتزان والاهتزاز."},
     {id:"toyair-launcher",cat:"toyair",name:"مجسم طائرة إطلاق يدوي تعليمي",icon:"🪂",size:"طول 250–500 مم مرجعي",material:"فوم خفيف أو كرتون هندسي",detail:"تصميم انزلاقي يدوي بسيط بلا محرك أو آلية قذف قوية، مع أطراف لينة."},
@@ -641,6 +642,9 @@
       add("الجناح الخلفي",-155,135,0,55,12,180,"#d7dce2");
       add("الذيل الرأسي",-170,175,0,55,90,14,"#d7dce2");
       add("مقدمة مستديرة",205,100,0,65,38,42,"#e8e2d2");
+    }else if(item.id==="toyair-micro-quad-v1"){
+      if(!window.NaseejMicroQuadV1)throw new Error("ملف Micro Quad V1 غير محمّل.");
+      objects.push(...window.NaseejMicroQuadV1.buildParts({frameColor:dark,guardColor:"#1685b8"}));
     }else if(item.id.startsWith("toyair-quad")){
       const arm=220,span=580,guard=130;
       add("اللوح المركزي السفلي",0,80,0,220,28,180,dark);
@@ -1026,15 +1030,21 @@
       ["رف ثالث",720,25,300,0,700,0,"صاج مثني","حديد",1],
       ["رف علوي",720,25,300,0,1000,0,"صاج مثني","حديد",1]
     ]},
-    {id:"gondola",name:"وحدة عرض سوبر ماركت مزدوجة",category:"سوبر ماركت",description:"عمودان مركزيان وأرفف على الجانبين",parts:[
-      ["عمود خلفي يمين",45,1800,45,420,0,0,"قائم مثقب","حديد",1],
-      ["عمود خلفي يسار",45,1800,45,-420,0,0,"قائم مثقب","حديد",1],
-      ["رف أمامي سفلي",800,35,420,0,180,-240,"رف صاج","حديد",1],
-      ["رف أمامي أوسط",800,35,420,0,650,-240,"رف صاج","حديد",1],
-      ["رف أمامي علوي",800,35,420,0,1120,-240,"رف صاج","حديد",1],
-      ["رف خلفي سفلي",800,35,420,0,180,240,"رف صاج","حديد",1],
-      ["رف خلفي أوسط",800,35,420,0,650,240,"رف صاج","حديد",1],
-      ["رف خلفي علوي",800,35,420,0,1120,240,"رف صاج","حديد",1]
+    {id:"gondola",name:"جندولا Type B — مزدوجة",category:"سوبر ماركت",description:"قائمان مجوفان مشقوقان، أرفف مثنية على الوجهين، قواعد تثبيت وخطافات تدخل في الشقوق",parts:[
+      ["قائم مثقب يمين",45,1800,45,420,0,0,"قائم مثقب — قطاع مجوف مشقوق","حديد",1],
+      ["قائم مثقب يسار",45,1800,45,-420,0,0,"قائم مثقب — قطاع مجوف مشقوق","حديد",1],
+      ["قاعدة قدم يمين",110,45,520,420,0,0,"قاعدة تثبيت جندولا","حديد",1],
+      ["قاعدة قدم يسار",110,45,520,-420,0,0,"قاعدة تثبيت جندولا","حديد",1],
+      ["رف أمامي سفلي",800,35,420,0,180,-240,"رف سوبر ماركت مثني","حديد",1],
+      ["رف أمامي أوسط",800,35,420,0,650,-240,"رف سوبر ماركت مثني","حديد",1],
+      ["رف أمامي علوي",800,35,420,0,1120,-240,"رف سوبر ماركت مثني","حديد",1],
+      ["رف خلفي سفلي",800,35,420,0,180,240,"رف سوبر ماركت مثني","حديد",1],
+      ["رف خلفي أوسط",800,35,420,0,650,240,"رف سوبر ماركت مثني","حديد",1],
+      ["رف خلفي علوي",800,35,420,0,1120,240,"رف سوبر ماركت مثني","حديد",1],
+      ["خطاف جندولا أمامي يمين",28,100,90,420,260,-32,"خطاف جندولا","حديد",1],
+      ["خطاف جندولا أمامي يسار",28,100,90,-420,260,-32,"خطاف جندولا","حديد",1],
+      ["خطاف جندولا خلفي يمين",28,100,90,420,260,32,"خطاف جندولا","حديد",1],
+      ["خطاف جندولا خلفي يسار",28,100,90,-420,260,32,"خطاف جندولا","حديد",1]
     ]},
     {id:"counter-display",name:"استاند عرض كاونتر متعدد الطبقات",category:"عرض",description:"قاعدة وثلاث طبقات عرض صغيرة",parts:[
       ["قاعدة",450,30,300,0,0,0,"صاج أو خشب","خشب",1],
@@ -1227,17 +1237,37 @@
       ["وصلة جر",35,12,12,165,35,0,"خطاف ربط","بلاستيك",2,"وصلة مفصلية"]
     ]}
   ];
+  function productFamily(template) {
+    const category=String(template.category||"");
+    if(category==="طائرات لاسلكية"||/طائرة|درون|هليكوبتر|مروحية/.test(template.name))return "aircraft";
+    if(category==="سيارات ريموت"||/سيارة ريموت/.test(template.name))return "cars";
+    if(/ألعاب|روبوت|قطار|حفار/.test(category+" "+template.name))return "toys";
+    return "stands";
+  }
+  function productEnvelope(template) {
+    const bounds={minX:Infinity,maxX:-Infinity,minY:Infinity,maxY:-Infinity,minZ:Infinity,maxZ:-Infinity};
+    template.parts.forEach(part=>{
+      const [,w,h,d,x=0,y=0,z=0]=part;
+      bounds.minX=Math.min(bounds.minX,x-w/2);bounds.maxX=Math.max(bounds.maxX,x+w/2);
+      bounds.minY=Math.min(bounds.minY,y);bounds.maxY=Math.max(bounds.maxY,y+h);
+      bounds.minZ=Math.min(bounds.minZ,z-d/2);bounds.maxZ=Math.max(bounds.maxZ,z+d/2);
+    });
+    return [bounds.maxX-bounds.minX,bounds.maxY-bounds.minY,bounds.maxZ-bounds.minZ].map(n=>Math.round(n));
+  }
   function renderNativeProductCatalog() {
-    const host=$("nativeProductCatalog"),search=$("nativeProductSearch"),count=$("nativeProductCatalogCount");
-    if(!host||!search||!count)return;
-    const query=search.value.trim().toLocaleLowerCase("ar");
-    const rows=standModelLibrary.filter(item=>[item.name,item.category,item.description].join(" ").toLocaleLowerCase("ar").includes(query));
-    count.textContent="الموديلات المتاحة: "+rows.length+" من "+standModelLibrary.length+" — اضغط على أي موديل لفتحه مباشرة في مساحة 3D.";
+    const host=$("nativeProductCatalog"),search=$("nativeProductSearch"),count=$("nativeProductCatalogCount"),familySelect=$("nativeProductFamily");
+    if(!host||!search||!count||!familySelect)return;
+    const query=search.value.trim().toLocaleLowerCase("ar"),family=familySelect.value;
+    const rows=standModelLibrary.filter(item=>(family==="all"||productFamily(item)===family)&&[item.name,item.category,item.description].join(" ").toLocaleLowerCase("ar").includes(query));
+    const familyNames={stands:"الاستاندات وتجهيز المحلات",aircraft:"الطائرات والدرون",cars:"السيارات",toys:"الألعاب والروبوتات"};
+    count.textContent="المعروض: "+rows.length+" من "+standModelLibrary.length+" — القسم: "+(family==="all"?"كل الأقسام":familyNames[family])+". الأبعاد التالية غلاف هندسي محسوب من قطع النموذج الحالية، وليست أبعاد مصنع معتمدة.";
     host.replaceChildren();
     rows.forEach(template=>{
       const card=document.createElement("article");card.className="native-product-card";
-      const category=document.createElement("span");category.className="native-product-category";category.textContent=template.category;
+      const category=document.createElement("span");category.className="native-product-category";category.textContent=familyNames[productFamily(template)]+" • "+template.category;
       const title=document.createElement("strong");title.className="native-product-title";title.textContent=template.name;
+      const dims=productEnvelope(template);
+      const envelope=document.createElement("span");envelope.className="native-product-detail";envelope.textContent="الغلاف الحالي: "+dims[0]+" × "+dims[1]+" × "+dims[2]+" مم (عرض × ارتفاع × عمق)";
       const detail=document.createElement("span");detail.className="native-product-detail";detail.textContent=template.parts.length+" جزء — "+template.description;
       const open=document.createElement("button");open.type="button";open.className="button button-primary native-product-open";open.textContent="فتح في الرسم ثلاثي الأبعاد";
       open.addEventListener("click",()=>{
@@ -1246,9 +1276,9 @@
         host.querySelectorAll(".native-product-card").forEach(node=>node.classList.remove("active"));
         card.classList.add("active");
       });
-      card.append(category,title,detail,open);host.appendChild(card);
+      card.append(category,title,envelope,detail,open);host.appendChild(card);
     });
-    if(!rows.length){const empty=document.createElement("p");empty.className="catalog-footnote";empty.textContent="مفيش منتج مطابق لكلمة البحث.";host.appendChild(empty);}
+    if(!rows.length){const empty=document.createElement("p");empty.className="catalog-footnote";empty.textContent="مفيش منتج مطابق للقسم أو كلمة البحث.";host.appendChild(empty);}
   }
   async function importPhase2ProductFile(file) {
     const status=$("phase2ProductStatus");
@@ -1330,11 +1360,42 @@
     const finishColors={black:"#252a31",white:"#e8e8e4",chrome:"#aeb8c2",gold:"#c49a55",wood:"#9b7047",clear:"#a9d5df"};
     const vehicleTemplate=/سيارات ريموت|طائرات لاسلكية|هليكوبتر|مروحية|درون/.test(template.category+" "+template.name);
     const baseX=0;
-    const added=template.parts.map(part=>{
+    let added=template.parts.map(part=>{
       const [label,w,h,d,x,y,z,profile,material,quantity,componentSpec]=part;
       const chosenMaterial=materialOverride==="original"?material:materialOverride;
       return {id:uid(),type:/عجلة|إطار|محرك|عمود دوران/.test(label)?"cylinder":"box",label,w:Math.max(8,Math.round(w*scale)),h:Math.max(8,Math.round(h*scale)),d:Math.max(8,Math.round(d*scale)),x:baseX+x*scale,y:y*scale,z:z*scale,color:finishColors[finish]||"#c49a55",rx:0,ry:0,rz:0,material:chosenMaterial,profile,componentSpec:componentSpec||"",thickness:chosenMaterial==="خشب"?18:chosenMaterial==="أكريليك"?5:1.5,quantity,cutLength:Math.max(w,h,d)*scale,holeSpec:"غير محدد — يراجع حسب التصميم",weldSpec:"يحدد بعد مراجعة طريقة التصنيع",jointSpec:"وصلة مقترحة للمراجعة قبل التنفيذ",finish};
     });
+    if(template.id==="gondola"){
+      const widthMm=Math.max(600,Math.min(1800,Number($("standWidth").value)*10||900));
+      const heightMm=Math.max(900,Math.min(2400,Number($("standHeight").value)*10||1800));
+      const sideDepthMm=Math.max(250,Math.min(600,Number($("standDepth").value)*10||450));
+      const shelfCount=Math.max(1,Math.min(6,Math.round(Number($("shelfCount").value)||3)));
+      const doubleSided=$("standGondolaDoubleSided")?.checked!==false;
+      const sx=widthMm/885,sy=heightMm/1800,sz=sideDepthMm/420;
+      const make=(label,w,h,d,x,y,z,profile,material="حديد",color=finishColors[finish])=>({
+        id:uid(),type:"box",label,w:Math.max(2,w*sx),h:Math.max(2,h*sy),d:Math.max(2,d*sz),
+        x:x*sx,y:y*sy,z:z*sz,color,rx:0,ry:0,rz:0,
+        material:materialOverride==="original"?material:materialOverride,profile,thickness:1.5,
+        quantity:1,cutLength:Math.max(w*sx,h*sy,d*sz),holeSpec:"شقوق القائم مولدة هندسيًا؛ مقاس التثبيت يحتاج مطابقة الخطاف الفعلي",
+        weldSpec:"يحدد بعد اختيار الوصلة",jointSpec:"خطاف/رف داخل شق القائم — يلزم اختبار الخلوص والتثبيت",finish
+      });
+      const dynamic=[
+        make("قائم مثقب يمين",45,1800,45,420,0,0,"قائم مثقب — قطاع مجوف مشقوق"),
+        make("قائم مثقب يسار",45,1800,45,-420,0,0,"قائم مثقب — قطاع مجوف مشقوق"),
+        make("قاعدة قدم يمين",110,45,520,420,0,0,"قاعدة تثبيت جندولا"),
+        make("قاعدة قدم يسار",110,45,520,-420,0,0,"قاعدة تثبيت جندولا")
+      ];
+      const levels=Array.from({length:shelfCount},(_,i)=>shelfCount===1?heightMm*.48:heightMm*(.12+i*.72/(shelfCount-1)));
+      for(const side of (doubleSided?[-1,1]:[-1])){
+        for(let i=0;i<levels.length;i++){
+          const y=levels[i]/sy,z=side*240;
+          dynamic.push(make((side<0?"رف أمامي ":"رف خلفي ")+["سفلي","أوسط","علوي","رابع","خامس","سادس"][i],840,35,420,0,y,z,"رف سوبر ماركت مثني"));
+          for(const x of [-400,400])dynamic.push(make("حامل رف جندولا",32,90,36,x,y-45,z-side*205,"حامل رف جندولا"));
+        }
+        for(const x of [-420,420])dynamic.push(make("خطاف جندولا "+(side<0?"أمامي":"خلفي"),28,100,90,x,Math.max(80,levels[0]/sy-30),side*32,"خطاف جندولا"));
+      }
+      added=dynamic;
+    }
     const addAccessory=(label,w,h,d,x,y,z,profile,material,color=finishColors[finish])=>added.push({id:uid(),type:"box",label,w,h,d,x:baseX+x*scale,y:y*scale,z:z*scale,color,rx:0,ry:0,rz:0,material:materialOverride==="original"?material:materialOverride,profile,thickness:2,quantity:1,cutLength:Math.max(w,h,d)*scale,holeSpec:"يحدد بعد اختيار نظام التثبيت",weldSpec:"حسب طريقة الربط المختارة",jointSpec:"ملحق اختياري — يلزم مراجعة موضعه",finish}); 
     if($("standAddWheels").checked){
       const w=Math.max(55,Math.round(75*scale));
@@ -1980,6 +2041,7 @@
     $("exportModelManufacturingBtn").addEventListener("click",exportModelManufacturingReport);
     $("addStandModelTemplateBtn").addEventListener("click",()=>addStandModelTemplate(false));
     $("nativeProductSearch").addEventListener("input",renderNativeProductCatalog);
+    $("nativeProductFamily").addEventListener("change",renderNativeProductCatalog);
     $("phase2ProductInput").addEventListener("change",event=>{const file=event.target.files&&event.target.files[0];if(file)importPhase2ProductFile(file);event.target.value="";});
     $("addModelObjectBtn").addEventListener("click",modelProjectAddObject);
     $("saveModelObjectBtn").addEventListener("click",saveModelObjectEdits);

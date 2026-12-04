@@ -97,6 +97,7 @@
           <div><label for="standDepth">العمق (سم)</label><input id="standDepth" type="number" min="20" max="120" value="45"></div>
           <div><label for="shelfCount">عدد الرفوف</label><input id="shelfCount" type="number" min="1" max="6" value="3"></div>
         </div>
+        <label class="check-row"><input id="standGondolaDoubleSided" type="checkbox" checked> جندولا مزدوجة الوجهين (أرفف من الناحيتين)</label>
         <label for="standMaterial">الخامة الأساسية</label>
         <select id="standMaterial"><option value="steel">مواسير حديد</option><option value="aluminum">ألومنيوم</option><option value="wood">خشب مع معدن</option></select>
         <div class="material-3d-launchers" aria-label="فتح معاينة كل خامة في الرسم ثلاثي الأبعاد">
@@ -198,6 +199,14 @@
           <p class="catalog-footnote">اختار طائرة أو سيارة ريموت أو لعبة أو وحدة عرض. كل نموذج يدخل كأجزاء مادية مستقلة قابلة للتعديل والتفكيك؛ بيانات الإلكترونيات للمراجعة وليست دائرة توصيل جاهزة.</p>
           <label for="nativeProductSearch">ابحث في مكتبة المنتجات</label>
           <input id="nativeProductSearch" type="search" placeholder="اكتب اسم المنتج أو نوعه...">
+          <label for="nativeProductFamily">القسم الهندسي</label>
+          <select id="nativeProductFamily" aria-label="تصفية مكتبة المنتجات حسب القسم">
+            <option value="all">كل الأقسام</option>
+            <option value="stands">الاستاندات وتجهيز المحلات</option>
+            <option value="aircraft">الطائرات والدرون</option>
+            <option value="cars">السيارات</option>
+            <option value="toys">الألعاب والروبوتات</option>
+          </select>
           <p id="nativeProductCatalogCount" class="catalog-footnote" aria-live="polite">تحميل المنتجات...</p>
           <div id="nativeProductCatalog" class="native-product-catalog" aria-label="منتجات نسيج المتاحة للرسم ثلاثي الأبعاد"></div>
           <section class="phase2-import-panel">
@@ -335,9 +344,10 @@
   </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
-  <script src="model3d.js?v=vehicle-alignment-20261119d"></script>
+  <script src="model3d.js?v=gondola-type-b-closedtube-20261204"></script>
+  <script src="micro-quad-v1.js?v=micro-quad-v1-20261204-wiring"></script>
   <script src="naseej-threejs-adapter.js?v=phase2-audit-20261120"></script>
-  <script src="app.js?v=mobile-import-audit-20261120"></script>
+  <script src="app.js?v=gondola-type-b-20261204"></script>
   <!-- تم إيقاف لوحة طلب ملفات المصانع؛ مكتبة نسيج الأصلية هي مسار العمل. -->
   <script src="https://cdn.jsdelivr.net/npm/occt-import-js@0.0.23/dist/occt-import-js.js"></script>
   <script src="cad-importer.js?v=cad-interaction-20261119b"></script>
