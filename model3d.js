@@ -151,6 +151,7 @@
     const car=/(سيارة|بودي|هيكل خارجي|شاسيه|دريفت|إطار|عجلة)/.test(label);
     const plane=/(طائرة|جناح|ذيل أفقي|ذيل رأسي|جسم الطائرة|مروحة أمامية|مروحة دافعة)/.test(label);
     const body=/بودي|هيكل خارجي/.test(label)&&car;
+    const chassis=/شاسيه|قاعدة شاسيه/.test(label)&&car;
     const tire=/(عجلة|إطار|إطارات)/.test(label)&&car;
     const fuselage=/جسم الطائرة/.test(label);
     const wing=/جناح/.test(label)||/ذيل أفقي/.test(label);
@@ -186,6 +187,24 @@
       const hub=add(new THREE.CylinderGeometry(Math.max(4,h*.55),Math.max(4,h*.55),d,24),partMaterial("#aeb9c5",.72,.22),x,y+h/2,z);
       const bladeMat=partMaterial("#202a36",.35,.25);
       for(let n=0;n<2;n++){const blade=new THREE.BoxGeometry(Math.max(4,w*.46),Math.max(3,h*.32),Math.max(5,d*.22));add(blade,bladeMat,x+(n===0?-w*.23:w*.23),y+h/2,z,0,0,n===0?-.18:.18);}
+    }else if(chassis){
+      // Ladder-frame chassis assembled from distinct rails and crossmembers.
+      const railW=Math.max(10,w*.075),railH=Math.max(6,h*.58),railLength=d*.88;
+      const railMat=partMaterial("#536779",.78,.3),crossMat=partMaterial("#71879a",.82,.27),plateMat=partMaterial("#8b9baa",.68,.34);
+      for(const side of [-1,1]){
+        add(new THREE.BoxGeometry(railW,railH,railLength),railMat,x+side*w*.39,y+h*.43,z);
+        // Four raised suspension mounting pedestals; their hole pattern remains undefined.
+        for(const axleZ of [-d*.34,d*.34]){
+          add(new THREE.BoxGeometry(railW*1.35,railH*1.15,Math.max(14,d*.075)),crossMat,x+side*w*.39,y+h*.91,z+axleZ);
+        }
+      }
+      for(const axleZ of [-d*.39,0,d*.39]){
+        add(new THREE.BoxGeometry(w*.82,railH*.82,Math.max(10,d*.065)),crossMat,x,y+h*.42,z+axleZ);
+      }
+      add(new THREE.BoxGeometry(w*.48,Math.max(3,h*.12),d*.52),plateMat,x,y+h*.78,z);
+      for(const endZ of [-1,1])for(const side of [-1,1]){
+        add(new THREE.BoxGeometry(railW*1.4,railH,Math.max(10,d*.045)),railMat,x+side*w*.39,y+h*.42,z+endZ*d*.445);
+      }
     }else if(body){
       let paint=o.color||"#176db2";if(paint==="#252a31")paint="#087bd2";
       const bodyMat=partMaterial(paint,.68,.2),glass=partMaterial("#78c8f4",.52,.13,true,.52),darkGlass=partMaterial("#102c43",.48,.16,.1,.94),trim=partMaterial("#111b27",.42,.28),chrome=partMaterial("#aebdca",.86,.2),lamp=partMaterial("#e9f5ff",.25,.12,true,.92),red=partMaterial("#d52e42",.3,.18);
