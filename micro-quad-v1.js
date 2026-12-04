@@ -83,8 +83,8 @@
     add("fc-mcu-placeholder","معالج لوحة الطيران — موضع تمثيلي","box",-4,10.0,-3,8,1.2,8,"#252d36",{material:"مكوّن إلكتروني — تمثيل بصري",componentSpec:"موضع وحجم تمثيلي؛ لا يحدد رقم الشريحة أو اتجاهها الفعلي"});
     add("fc-gyro-placeholder","حساس IMU — موضع تمثيلي","box",5,10.0,2,5,1.0,5,"#303943",{material:"مكوّن إلكتروني — تمثيل بصري",componentSpec:"موضع وحجم تمثيلي؛ راجع مخطط اللوحة الفعلي"});
     add("fc-power-placeholder","قسم تنظيم الطاقة — موضع تمثيلي","box",3,10.0,-8,7,1.1,4,"#3b454e",{material:"مكوّن إلكتروني — تمثيل بصري",componentSpec:"تمثيل لمكونات الطاقة على لوحة AIO؛ ليس توزيعًا موثقًا"});
-    add("fc-usb-placeholder","موصل USB — اتجاه تمثيلي","box",0,9.2,-16,8,3.2,4,"#aeb9c5",{material:"موصل — تمثيل بصري",componentSpec:"موضع واتجاه المنفذ يحتاجان مطابقة صورة/رسم اللوحة الفعلية"});
-    add("fc-power-connector-placeholder","موصل طاقة AIO — تمثيل بصري","box",0,8.2,17,7,3.5,5,"#d4b477",{material:"موصل — تمثيل بصري",componentSpec:"نوع الموصل وموقعه غير مؤكدين؛ لا تعتمد هذا الجزء للتوصيل"});
+    add("fc-usb-placeholder","موصل USB — اتجاه تمثيلي","box",0,9.2,-16,8,3.2,4,"#aeb9c5",{material:"موصل — تمثيل بصري",componentSpec:"موضع واتجاه تمثيلي يحتاجان مطابقة صورة/رسم اللوحة الفعلية"});
+    add("fc-power-connector-placeholder","موصل طاقة AIO — تمثيل بصري","box",0,8.2,17,7,3.5,5,"#d4b477",{material:"موصل — تمثيل بصري",componentSpec:"نوع الموصل وموقعه غير مؤكدين؛ هذا موضع تمثيلي ولا يعتمد للتوصيل"});
     // Three phase leads per motor, shown as two axis-aligned visual segments.
     const phaseColors=["#d94b4b","#e0bd45","#4b9bd1"];
     positions.forEach((p) => {
