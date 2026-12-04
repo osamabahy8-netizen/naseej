@@ -6,6 +6,8 @@ const path = require("node:path");
 const { execFileSync } = require("node:child_process");
 
 const source = fs.readFileSync(path.join(__dirname, "..", "model3d.js"), "utf8");
+const appSource = fs.readFileSync(path.join(__dirname, "..", "app.js"), "utf8");
+const htmlSource = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
 
 test("blueprint rendering is generated from actual mesh geometry", () => {
   assert.match(source, /new THREE\.WireframeGeometry\(mesh\.geometry\)/);
@@ -47,4 +49,34 @@ test("RC car chassis is generated from separate longitudinal rails and crossmemb
   assert.match(source, /railLength=d\*\.88/);
   assert.match(source, /for\(const axleZ of \[-d\*\.39,0,d\*\.39\]\)/);
   assert.match(source, /suspension mounting pedestals/);
+});
+
+test("Type B gondola upright is a hollow slotted mesh, not a blue decorative texture", () => {
+  assert.match(source, /function perforatedGondolaUprightGeometry/);
+  assert.match(source, /shape\.holes\.push\(hole\)/);
+  assert.match(source, /const gondolaPost=/);
+  assert.match(source, /sideA/);
+  assert.match(source, /sideB/);
+});
+
+test("Type B gondola shelves, brackets and hooks have separate geometry paths", () => {
+  assert.match(source, /const gondolaShelf=/);
+  assert.match(source, /const gondolaBracket=/);
+  assert.match(source, /const gondolaHook=/);
+  assert.match(source, /function addGondolaHookGeometry/);
+});
+
+test("Type B gondola generation follows width height depth shelf count and double-side control", () => {
+  assert.match(appSource, /if\(template\.id==="gondola"\)/);
+  assert.match(appSource, /Number\(\$\("standWidth"\)\.value\)/);
+  assert.match(appSource, /Number\(\$\("standHeight"\)\.value\)/);
+  assert.match(appSource, /Number\(\$\("standDepth"\)\.value\)/);
+  assert.match(appSource, /Number\(\$\("shelfCount"\)\.value\)/);
+  assert.match(appSource, /standGondolaDoubleSided/);
+  assert.match(htmlSource, /id="standGondolaDoubleSided"/);
+});
+
+test("application and renderer JavaScript both parse without syntax errors", () => {
+  execFileSync(process.execPath, ["--check", path.join(__dirname, "..", "model3d.js")]);
+  execFileSync(process.execPath, ["--check", path.join(__dirname, "..", "app.js")]);
 });
