@@ -257,7 +257,7 @@
       let geometry;
       if(/ماسورة مربعة|قطاع مربع|قطاع مستطيل|أنبوب مربع/i.test(profile)){
         const wall=Math.max(.8,Number(o.thickness)||1.5);
-        const sectionW=h>=w&&h>=d?w:h>=w&&h>=d?d:w>=h&&w>=d?h:w;\n        const sectionD=h>=w&&h>=d?d:w>=h&&w>=d?d:h;\n        geometry=orientTubeAlongLongestAxis(hollowRectangularTubeGeometry(sectionW,sectionD,Math.max(w,h,d),wall),w,h,d);
+        let sectionW,sectionD;\n        if(h>=w&&h>=d){sectionW=w;sectionD=d;}\n        else if(w>=h&&w>=d){sectionW=h;sectionD=d;}\n        else{sectionW=w;sectionD=h;}\n        geometry=orientTubeAlongLongestAxis(hollowRectangularTubeGeometry(sectionW,sectionD,Math.max(w,h,d),wall),w,h,d);
         add(geometry,partMaterial(o.color||"#aeb8c2",.72,.28),x,y+h/2,z);
       }else if(o.type==="micro-body"){
         geometry=roundedBodyGeometry(w,d,h);
