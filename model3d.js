@@ -99,7 +99,7 @@
     const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(vertices,3));g.setIndex(indices);g.computeVertexNormals();return g;
   }
   function hollowRectangularTubeGeometry(width,depth,length,wall){
-    const w=Math.max(4,width),d=Math.max(4,depth),t=Math.max(.8,Math.min(w,depth)*.08,Math.min(w,depth)*wall/Math.max(1,Math.min(w,depth)));
+    const w=Math.max(4,width),d=Math.max(4,depth),t=Math.max(.8,Math.min(Math.min(w,d)*.2,wall));
     const shape=new THREE.Shape();
     shape.moveTo(-w/2,-d/2);shape.lineTo(w/2,-d/2);shape.lineTo(w/2,d/2);shape.lineTo(-w/2,d/2);shape.closePath();
     const hole=new THREE.Path();
@@ -257,7 +257,7 @@
       let geometry;
       if(/ماسورة مربعة|قطاع مربع|قطاع مستطيل|أنبوب مربع/i.test(profile)){
         const wall=Math.max(.8,Number(o.thickness)||1.5);
-        geometry=orientTubeAlongLongestAxis(hollowRectangularTubeGeometry(w,d,Math.max(w,h,d),wall),w,h,d);
+        const sectionW=h>=w&&h>=d?w:h>=w&&h>=d?d:w>=h&&w>=d?h:w;\n        const sectionD=h>=w&&h>=d?d:w>=h&&w>=d?d:h;\n        geometry=orientTubeAlongLongestAxis(hollowRectangularTubeGeometry(sectionW,sectionD,Math.max(w,h,d),wall),w,h,d);
         add(geometry,partMaterial(o.color||"#aeb8c2",.72,.28),x,y+h/2,z);
       }else if(o.type==="micro-body"){
         geometry=roundedBodyGeometry(w,d,h);
