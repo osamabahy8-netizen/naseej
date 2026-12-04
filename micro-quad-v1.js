@@ -101,8 +101,10 @@
       const angle=Math.atan2(p.z,p.x)*180/Math.PI;
       add("arm-"+p.key,"ذراع انسيابي "+p.key,"micro-arm",p.x*.50,-1.5,p.z*.50,43,5.5,8,frameColor,
         {ry:-angle,material:"مادة إنشائية قيد الاختيار",componentSpec:"ذراع متدرج بصريًا؛ يحتاج تحليل إجهاد"});
-      add("arm-root-"+p.key,"وصلة تقوية الذراع "+p.key,"box",p.x*.22,1.2,p.z*.22,19,4,11,"#40566b",
-        {ry:-angle,componentSpec:"وصلة تقوية مرجعية؛ السماكة غير معتمدة"});
+      add("arm-root-"+p.key,"وصلة تقوية الذراع "+p.key,"micro-arm",p.x*.23,1.0,p.z*.23,23,4.2,12,"#40566b",
+        {ry:-angle,material:"دعامة مطبوعة/مركبة قيد الاختيار",componentSpec:"دعامة جذرية عريضة مرئية؛ السمك ونصف قطر الانتقال يحتاجان مراجعة إنشائية"});
+      add("arm-fillet-"+p.key,"انتقال مقوس بين الذراع والجسم "+p.key,"micro-body",p.x*.16,0,p.z*.16,16,5,13,"#35495d",
+        {ry:-angle,componentSpec:"كتلة انتقال مرئية لتوضيح اتصال الذراع؛ ليست تحليل إجهاد أو شكل تصنيع نهائي"});
     });
     positions.forEach(p=>{
       const k=p.key;
