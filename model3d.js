@@ -111,7 +111,7 @@
   }
   function orientTubeAlongLongestAxis(geometry,w,h,d){
     if(h>=w&&h>=d)geometry.rotateX(-Math.PI/2);
-    else if(w>=h&&w>=d)geometry.rotateY(Math.PI/2);
+    else if(w>=h&&w>=d)geometry.applyMatrix4(new THREE.Matrix4().set(0,0,1,0,1,0,0,0,0,1,0,0,0,0,0,1));
     return geometry;
   }
   function roundedPanel(width,height,depth,radius){
