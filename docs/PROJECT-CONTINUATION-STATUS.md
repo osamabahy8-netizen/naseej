@@ -39,3 +39,14 @@ The source-level checks do not establish that all product families render correc
 - A wireframe view reveals only existing mesh geometry; it does not create missing internal detail.
 - Keep PR #8 as Draft and do not merge to `main` until the owner approves and validation evidence is available.
 - Do not claim manufacturing or flight readiness without physical fit and safety validation.
+
+## Type B Gondola implementation (2026-12-04)
+
+- Added a dedicated Type B double-sided supermarket gondola model path.
+- Uprights are assembled from side walls and a front plate with repeated actual slot cut-outs (Shape holes), rather than painted slot marks.
+- Shelves are modeled with separate folded front/rear lips.
+- Shelf support brackets and red display hooks are separate meshes.
+- Existing width, height, depth and shelf-count controls now drive the Type B model; a new double-sided checkbox toggles rear shelves/hooks.
+- The cut-list/BOM uses the resulting component records. Mass remains unknown unless material density/mass data are supplied; no guessed weight is presented.
+- The hook profile is a visual proposed interface only. Actual slot pitch, hook stock diameter, fit/retention and load capacity require a real sample/specification and physical test.
+- Latest source-level regression workflow was triggered for commit `779fe9b335bd8c6b7fb1d02ffbb6ad89425f3f4b`; result pending at time of this update.
