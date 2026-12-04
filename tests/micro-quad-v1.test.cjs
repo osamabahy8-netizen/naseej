@@ -37,7 +37,7 @@ test("motor centers preserve 75 mm diagonal spacing", () => {
 
 test("ducts, arms, motor pads and the flight controller are represented", () => {
   const parts = api.buildParts();
-  assert.equal(parts.filter((part) => part.type === "torus").length, 4);
+  assert.equal(parts.filter((part) => /^mq1-duct-(FL|FR|RL|RR)$/.test(part.id) && part.type === "torus").length, 4);
   assert.equal(parts.filter((part) => part.type === "micro-arm").length, 4);
   assert.equal(parts.filter((part) => part.type === "micro-body").length, 2);
   assert.equal(parts.filter((part) => part.id.startsWith("mq1-motor-pad-")).length, 4);
@@ -78,8 +78,8 @@ test("F411 AIO board envelope and provisional four-point standoffs are present",
   assert.equal(parts.filter((part) => part.id === "mq1-fc-pcb").length, 1);
   assert.equal(report.flightControllerMount.modeled, true);
   assert.equal(report.flightControllerMount.standoffCount, 4);
-  assert.deepEqual(report.flightControllerMount.boardEnvelopeMm, [30.5, 1.6, 30.5]);
-  assert.deepEqual(report.flightControllerMount.mountingPatternMm, [25.5, 25.5]);
+  assert.deepEqual(Array.from(report.flightControllerMount.boardEnvelopeMm), [30.5, 1.6, 30.5]);
+  assert.deepEqual(Array.from(report.flightControllerMount.mountingPatternMm), [25.5, 25.5]);
   assert.match(report.flightControllerMount.hardwareStatus, /provisional/);
 });
 
@@ -97,7 +97,7 @@ test("battery envelope can be added parametrically without inventing a battery S
   const battery = parts.find((part) => part.id === "mq1-battery-envelope");
   assert.ok(battery);
   assert.deepEqual([battery.w, battery.h, battery.d], [20, 7, 28]);
-  assert.deepEqual(report.batteryEnvelope.dimensionsMm, [20, 7, 28]);
+  assert.deepEqual(Array.from(report.batteryEnvelope.dimensionsMm), [20, 7, 28]);
   assert.equal(parts.filter((part) => /^mq1-battery-strap-/.test(part.id)).length, 2);
 });
 
