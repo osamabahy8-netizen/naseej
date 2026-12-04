@@ -40,3 +40,11 @@ test("hollow stand section selects the correct cross-section for each long axis"
   assert.match(source, /else if\(w>=h&&w>=d\)\{sectionW=h;sectionD=d;\}/);
   assert.match(source, /else\{sectionW=w;sectionD=h;\}/);
 });
+
+test("RC car chassis is generated from separate longitudinal rails and crossmembers", () => {
+  assert.match(source, /const chassis=\/شاسيه\|قاعدة شاسيه\/\.test\(label\)&&car/);
+  assert.match(source, /Ladder-frame chassis assembled from distinct rails and crossmembers/);
+  assert.match(source, /railLength=d\*\.88/);
+  assert.match(source, /for\(const axleZ of \[-d\*\.39,0,d\*\.39\]\)/);
+  assert.match(source, /suspension mounting pedestals/);
+});
