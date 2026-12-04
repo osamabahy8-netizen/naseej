@@ -182,7 +182,11 @@
     const fuselage=/جسم الطائرة/.test(label);
     const wing=/جناح/.test(label)||/ذيل أفقي/.test(label);
     const fin=/ذيل رأسي/.test(label);
-    const prop=/مروحة/.test(label)&&plane;\n    const gondolaPost=/قائم مثقب/.test(profile)||/قائم مثقب/.test(label);\n    const gondolaShelf=/رف سوبر ماركت|رف أمامي|رف خلفي/.test(label);\n    const gondolaBracket=/حامل رف جندولا/.test(label);\n    const gondolaHook=/خطاف جندولا/.test(profile)||/خطاف جندولا/.test(label);
+    const prop=/مروحة/.test(label)&&plane;
+    const gondolaPost=/قائم مثقب/.test(profile)||/قائم مثقب/.test(label);
+    const gondolaShelf=/رف سوبر ماركت|رف أمامي|رف خلفي/.test(label);
+    const gondolaBracket=/حامل رف جندولا/.test(label);
+    const gondolaHook=/خطاف جندولا/.test(profile)||/خطاف جندولا/.test(label);
     const add=(geometry,material,px=x,py=y+h/2,pz=z,rx=0,ry=0,rz=0)=>{
       const mesh=new THREE.Mesh(geometry,material);mesh.position.set(px,py,pz);mesh.rotation.set(rx,ry,rz);
       mesh.userData.objectId=o.id;mesh.castShadow=true;mesh.receiveShadow=true;applyBlueprintMesh(mesh);group.add(mesh);api.meshes.push(mesh);return mesh;
@@ -322,7 +326,11 @@
       let geometry;
       if(/ماسورة مربعة|قطاع مربع|قطاع مستطيل|أنبوب مربع/i.test(profile)){
         const wall=Math.max(.8,Number(o.thickness)||1.5);
-        let sectionW,sectionD;\n        if(h>=w&&h>=d){sectionW=w;sectionD=d;}\n        else if(w>=h&&w>=d){sectionW=h;sectionD=d;}\n        else{sectionW=w;sectionD=h;}\n        geometry=orientTubeAlongLongestAxis(hollowRectangularTubeGeometry(sectionW,sectionD,Math.max(w,h,d),wall),w,h,d);
+        let sectionW,sectionD;
+        if(h>=w&&h>=d){sectionW=w;sectionD=d;}
+        else if(w>=h&&w>=d){sectionW=h;sectionD=d;}
+        else{sectionW=w;sectionD=h;}
+        geometry=orientTubeAlongLongestAxis(hollowRectangularTubeGeometry(sectionW,sectionD,Math.max(w,h,d),wall),w,h,d);
         add(geometry,partMaterial(o.color||"#aeb8c2",.72,.28),x,y+h/2,z);
       }else if(o.type==="micro-body"){
         geometry=roundedBodyGeometry(w,d,h);
