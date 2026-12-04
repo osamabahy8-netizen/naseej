@@ -1389,8 +1389,8 @@
       for(const side of (doubleSided?[-1,1]:[-1])){
         for(let i=0;i<levels.length;i++){
           const y=levels[i]/sy,z=side*240;
-          dynamic.push(make((side<0?"رف أمامي ":"رف خلفي ")+["سفلي","أوسط","علوي","رابع","خامس","سادس"][i],800,35,420,0,y,z,"رف سوبر ماركت مثني"));
-          for(const x of [-420,420])dynamic.push(make("حامل رف جندولا",32,90,36,x,y-45,z-side*205,"حامل رف جندولا"));
+          dynamic.push(make((side<0?"رف أمامي ":"رف خلفي ")+["سفلي","أوسط","علوي","رابع","خامس","سادس"][i],840,35,420,0,y,z,"رف سوبر ماركت مثني"));
+          for(const x of [-400,400])dynamic.push(make("حامل رف جندولا",32,90,36,x,y-45,z-side*205,"حامل رف جندولا"));
         }
         for(const x of [-420,420])dynamic.push(make("خطاف جندولا "+(side<0?"أمامي":"خلفي"),28,100,90,x,Math.max(80,levels[0]/sy-30),side*32,"خطاف جندولا"));
       }
