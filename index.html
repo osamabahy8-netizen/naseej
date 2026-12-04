@@ -198,6 +198,14 @@
           <p class="catalog-footnote">اختار طائرة أو سيارة ريموت أو لعبة أو وحدة عرض. كل نموذج يدخل كأجزاء مادية مستقلة قابلة للتعديل والتفكيك؛ بيانات الإلكترونيات للمراجعة وليست دائرة توصيل جاهزة.</p>
           <label for="nativeProductSearch">ابحث في مكتبة المنتجات</label>
           <input id="nativeProductSearch" type="search" placeholder="اكتب اسم المنتج أو نوعه...">
+          <label for="nativeProductFamily">القسم الهندسي</label>
+          <select id="nativeProductFamily" aria-label="تصفية مكتبة المنتجات حسب القسم">
+            <option value="all">كل الأقسام</option>
+            <option value="stands">الاستاندات وتجهيز المحلات</option>
+            <option value="aircraft">الطائرات والدرون</option>
+            <option value="cars">السيارات</option>
+            <option value="toys">الألعاب والروبوتات</option>
+          </select>
           <p id="nativeProductCatalogCount" class="catalog-footnote" aria-live="polite">تحميل المنتجات...</p>
           <div id="nativeProductCatalog" class="native-product-catalog" aria-label="منتجات نسيج المتاحة للرسم ثلاثي الأبعاد"></div>
           <section class="phase2-import-panel">
