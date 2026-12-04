@@ -79,6 +79,24 @@
         v[0]*fcHalfPattern,10.05,v[1]*fcHalfPattern,2.8,1.1,2.8,"#aeb9c5",
         {material:"معدن — تمثيل بصري",componentSpec:"رأس M2 تمثيلي؛ الطول ونوع الرأس غير محددين"});
     });
+    // Electronic package placeholders on the AIO board; visual locations only.
+    add("fc-mcu-placeholder","معالج لوحة الطيران — موضع تمثيلي","box",-4,10.0,-3,8,1.2,8,"#252d36",{material:"مكوّن إلكتروني — تمثيل بصري",componentSpec:"موضع وحجم تمثيلي؛ لا يحدد رقم الشريحة أو اتجاهها الفعلي"});
+    add("fc-gyro-placeholder","حساس IMU — موضع تمثيلي","box",5,10.0,2,5,1.0,5,"#303943",{material:"مكوّن إلكتروني — تمثيل بصري",componentSpec:"موضع وحجم تمثيلي؛ راجع مخطط اللوحة الفعلي"});
+    add("fc-power-placeholder","قسم تنظيم الطاقة — موضع تمثيلي","box",3,10.0,-8,7,1.1,4,"#3b454e",{material:"مكوّن إلكتروني — تمثيل بصري",componentSpec:"تمثيل لمكونات الطاقة على لوحة AIO؛ ليس توزيعًا موثقًا"});
+    add("fc-usb-placeholder","موصل USB — اتجاه تمثيلي","box",0,9.2,-16,8,3.2,4,"#aeb9c5",{material:"موصل — تمثيل بصري",componentSpec:"موضع واتجاه المنفذ يحتاجان مطابقة صورة/رسم اللوحة الفعلية"});
+    add("fc-power-connector-placeholder","موصل طاقة AIO — تمثيل بصري","box",0,8.2,17,7,3.5,5,"#d4b477",{material:"موصل — تمثيل بصري",componentSpec:"نوع الموصل وموقعه غير مؤكدين؛ لا تعتمد هذا الجزء للتوصيل"});
+    // Three phase leads per motor, shown as two axis-aligned visual segments.
+    const phaseColors=["#d94b4b","#e0bd45","#4b9bd1"];
+    positions.forEach((p) => {
+      phaseColors.forEach((color, phaseIndex) => {
+        const lane=(phaseIndex-1)*1.15;
+        const y=6.0 + phaseIndex*.55;
+        add("wire-"+p.key+"-"+(phaseIndex+1)+"-arm","سلك محرك "+p.key+" — مسار بصري "+(phaseIndex+1),"box",p.x*.5,y,p.z+lane,Math.abs(p.x)+1,.85,.85,color,{material:"سلك مرن — تمثيل بصري",componentSpec:"مسار توضيحي فقط؛ لا يحدد ترتيب الأطوار أو طول/مقطع السلك"});
+        add("wire-"+p.key+"-"+(phaseIndex+1)+"-center","امتداد سلك محرك "+p.key+" إلى لوحة AIO","box",lane,y,p.z*.5-lane,.85,.85,Math.abs(p.z)+1,color,{material:"سلك مرن — تمثيل بصري",componentSpec:"مسار توضيحي فقط؛ يلزم مخطط توصيل اللوحة الفعلي"});
+      });
+    });
+    ["#d94b4b","#252d36"].forEach((color,i)=>add("power-lead-"+(i+1),"سلك طاقة تمثيلي "+(i+1),"box",(i?1:-1)*1.2,7.2,19,1,1,9,color,{material:"سلك طاقة — تمثيل بصري",componentSpec:"لا يمثل قطبية/موصلًا معتمدًا؛ البطارية غير مختارة"}));
+    add("power-connector-end","موصل البطارية — تمثيل غير محدد","box",0,7.2,24,5,3,4,"#d4b477",{material:"موصل — تمثيل بصري",componentSpec:"نوع الموصل والقطبية ومقاسه غير محددين؛ لا يوصل ببطارية فعلية"});
     const battery = opts.batteryEnvelope;
     const validBatteryEnvelope = battery &&
       [battery.width,battery.height,battery.depth,battery.x,battery.y,battery.z].every(Number.isFinite) &&
