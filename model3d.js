@@ -129,7 +129,8 @@
     face.translate(0,0,-depth/2);
     const sideA=new THREE.BoxGeometry(sideT,height,depth);
     const sideB=new THREE.BoxGeometry(sideT,height,depth);
-    return {face,sideA,sideB,sideT,faceT};
+    const back=new THREE.BoxGeometry(faceW,height,faceT);
+    return {face,sideA,sideB,back,sideT,faceT};
   }
   function addGondolaHookGeometry(add,w,h,d,x,y,z,material){
     const radius=Math.max(8,h*.38),rod=Math.max(3,Math.min(w,h)*.16);
@@ -195,7 +196,8 @@
       const steel=partMaterial(o.color||"#aeb8c2",.72,.28);
       add(g.face,steel,x,y,z);
       add(g.sideA,steel,x-w/2+g.sideT/2,y+h/2,z);
-      add(g.sideB,steel,x+w/2-g.sideT/2,y+h/2,z);\n      add(g.back,steel,x,y+h/2,z+d/2-g.faceT/2);
+      add(g.sideB,steel,x+w/2-g.sideT/2,y+h/2,z);
+      add(g.back,steel,x,y+h/2,z+d/2-g.faceT/2);
     }else if(gondolaShelf){
       const steel=partMaterial(o.color||"#aeb8c2",.7,.3);
       add(new THREE.BoxGeometry(w,Math.max(2,h*.72),d),steel,x,y+h*.36,z);
