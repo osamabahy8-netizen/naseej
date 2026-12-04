@@ -114,3 +114,10 @@ test("F411 board assembly includes four visual washers and screw heads", () => {
   assert.equal(parts.filter((part) => /^mq1-fc-washer-[1-4]$/.test(part.id)).length, 4);
   assert.equal(parts.filter((part) => /^mq1-fc-screw-head-[1-4]$/.test(part.id)).length, 4);
 });
+
+test("four arm-root gussets and four body transition references are included", () => {
+  const parts = api.buildParts();
+  assert.equal(parts.filter((part) => /^mq1-arm-root-(FL|FR|RL|RR)$/.test(part.id)).length, 4);
+  assert.equal(parts.filter((part) => /^mq1-arm-fillet-(FL|FR|RL|RR)$/.test(part.id)).length, 4);
+  assert.equal(new Set(parts.map((part) => part.id)).size, parts.length);
+});
