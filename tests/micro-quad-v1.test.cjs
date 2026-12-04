@@ -121,3 +121,21 @@ test("four arm-root gussets and four body transition references are included", (
   assert.equal(parts.filter((part) => /^mq1-arm-fillet-(FL|FR|RL|RR)$/.test(part.id)).length, 4);
   assert.equal(new Set(parts.map((part) => part.id)).size, parts.length);
 });
+
+test("arm underside braces are present for all four arms", () => {
+  const parts = api.buildParts();
+  const report = api.validateParts(parts);
+  assert.equal(report.armUnderbraceCount, 4);
+  assert.equal(parts.filter((part) => /^mq1-arm-underbrace-(FL|FR|RL|RR)$/.test(part.id)).length, 4);
+});
+
+test("parametric battery assembly includes tray, two rails and two strap guides", () => {
+  const parts = api.buildParts({ batteryEnvelope: {
+    width: 20, height: 7, depth: 28, x: 0, y: 17, z: 0
+  }});
+  const report = api.validateParts(parts);
+  assert.equal(report.batteryEnvelope.modeled, true);
+  assert.equal(report.batteryEnvelope.trayCount, 1);
+  assert.equal(report.batteryEnvelope.railCount, 2);
+  assert.equal(report.batteryEnvelope.strapGuideCount, 2);
+});
