@@ -91,8 +91,8 @@
       phaseColors.forEach((color, phaseIndex) => {
         const lane=(phaseIndex-1)*1.15;
         const y=6.0 + phaseIndex*.55;
-        add("wire-"+p.key+"-"+(phaseIndex+1)+"-arm","سلك محرك "+p.key+" — مسار بصري "+(phaseIndex+1),"box",p.x*.5,y,p.z+lane,Math.abs(p.x)+1,.85,.85,color,{material:"سلك مرن — تمثيل بصري",componentSpec:"مسار توضيحي فقط؛ لا يحدد ترتيب الأطوار أو طول/مقطع السلك"});
-        add("wire-"+p.key+"-"+(phaseIndex+1)+"-center","امتداد سلك محرك "+p.key+" إلى لوحة AIO","box",lane,y,p.z*.5-lane,.85,.85,Math.abs(p.z)+1,color,{material:"سلك مرن — تمثيل بصري",componentSpec:"مسار توضيحي فقط؛ يلزم مخطط توصيل اللوحة الفعلي"});
+        add("wire-"+p.key+"-"+(phaseIndex+1)+"-arm","سلك محرك "+p.key+" — مسار بصري "+(phaseIndex+1),"box",(p.x+lane)/2,y,p.z+lane,Math.abs(p.x-lane)+1,.85,.85,color,{material:"سلك مرن — تمثيل بصري",componentSpec:"مسار توضيحي فقط؛ لا يحدد ترتيب الأطوار أو طول/مقطع السلك"});
+        add("wire-"+p.key+"-"+(phaseIndex+1)+"-center","امتداد سلك محرك "+p.key+" إلى لوحة AIO","box",lane,y,(p.z+lane)/2,.85,.85,Math.abs(p.z+lane)+1,color,{material:"سلك مرن — تمثيل بصري",componentSpec:"مسار توضيحي فقط؛ يلزم مخطط توصيل اللوحة الفعلي"});
       });
     });
     ["#d94b4b","#252d36"].forEach((color,i)=>add("power-lead-"+(i+1),"سلك طاقة تمثيلي "+(i+1),"box",(i?1:-1)*1.2,7.2,19,1,1,9,color,{material:"سلك طاقة — تمثيل بصري",componentSpec:"لا يمثل قطبية/موصلًا معتمدًا؛ البطارية غير مختارة"}));
