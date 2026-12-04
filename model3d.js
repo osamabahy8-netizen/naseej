@@ -168,7 +168,7 @@
     }
     return false;
   }
-  function buildPart(o){
+  function sideSignForGondola(z){return z<0?-1:1;}\n  function buildPart(o){
     const group=new THREE.Group(),label=String(o.label||""),profile=String(o.profile||"");
     const w=Math.max(2,Number(o.w)||20),h=Math.max(2,Number(o.h)||20),d=Math.max(2,Number(o.d)||20);
     const x=Number(o.x)||0,y=Number(o.y)||0,z=Number(o.z)||0;
@@ -180,12 +180,17 @@
     const fuselage=/جسم الطائرة/.test(label);
     const wing=/جناح/.test(label)||/ذيل أفقي/.test(label);
     const fin=/ذيل رأسي/.test(label);
-    const prop=/مروحة/.test(label)&&plane;\n    const gondolaPost=/قائم مثقب/.test(profile)||/قائم مثقب/.test(label);\n    const gondolaShelf=/رف سوبر ماركت|رف أمامي|رف خلفي/.test(label);\n    const gondolaHook=/خطاف جندولا/.test(profile)||/خطاف جندولا/.test(label);
+    const prop=/مروحة/.test(label)&&plane;\n    const gondolaPost=/قائم مثقب/.test(profile)||/قائم مثقب/.test(label);\n    const gondolaShelf=/رف سوبر ماركت|رف أمامي|رف خلفي/.test(label);\n    const gondolaBracket=/حامل رف جندولا/.test(label);\n    const gondolaHook=/خطاف جندولا/.test(profile)||/خطاف جندولا/.test(label);
     const add=(geometry,material,px=x,py=y+h/2,pz=z,rx=0,ry=0,rz=0)=>{
       const mesh=new THREE.Mesh(geometry,material);mesh.position.set(px,py,pz);mesh.rotation.set(rx,ry,rz);
       mesh.userData.objectId=o.id;mesh.castShadow=true;mesh.receiveShadow=true;applyBlueprintMesh(mesh);group.add(mesh);api.meshes.push(mesh);return mesh;
     };
-    if(gondolaPost){
+    if(gondolaBracket){
+      const steel=partMaterial(o.color||"#aeb8c2",.74,.28);
+      add(new THREE.BoxGeometry(w,h*.72,Math.max(3,d*.08)),steel,x,y+h*.25,z);
+      add(new THREE.BoxGeometry(w*.62,Math.max(4,h*.18),d),steel,x,y+h*.48,z,sideSignForGondola(z)*-.28,0,0);
+      add(new THREE.BoxGeometry(w*1.25,Math.max(4,h*.12),Math.max(5,d*.14)),steel,x,y+h*.88,z+d*.42);
+    }else if(gondolaPost){
       const g=perforatedGondolaUprightGeometry(w,h,d,Math.max(35,Number(o.slotPitch)||50));
       const steel=partMaterial(o.color||"#aeb8c2",.72,.28);
       add(g.face,steel,x,y,z);
