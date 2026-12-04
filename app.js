@@ -1231,17 +1231,37 @@
       ["وصلة جر",35,12,12,165,35,0,"خطاف ربط","بلاستيك",2,"وصلة مفصلية"]
     ]}
   ];
+  function productFamily(template) {
+    const category=String(template.category||"");
+    if(category==="طائرات لاسلكية"||/طائرة|درون|هليكوبتر|مروحية/.test(template.name))return "aircraft";
+    if(category==="سيارات ريموت"||/سيارة ريموت/.test(template.name))return "cars";
+    if(/ألعاب|روبوت|قطار|حفار/.test(category+" "+template.name))return "toys";
+    return "stands";
+  }
+  function productEnvelope(template) {
+    const bounds={minX:Infinity,maxX:-Infinity,minY:Infinity,maxY:-Infinity,minZ:Infinity,maxZ:-Infinity};
+    template.parts.forEach(part=>{
+      const [,w,h,d,x=0,y=0,z=0]=part;
+      bounds.minX=Math.min(bounds.minX,x-w/2);bounds.maxX=Math.max(bounds.maxX,x+w/2);
+      bounds.minY=Math.min(bounds.minY,y);bounds.maxY=Math.max(bounds.maxY,y+h);
+      bounds.minZ=Math.min(bounds.minZ,z-d/2);bounds.maxZ=Math.max(bounds.maxZ,z+d/2);
+    });
+    return [bounds.maxX-bounds.minX,bounds.maxY-bounds.minY,bounds.maxZ-bounds.minZ].map(n=>Math.round(n));
+  }
   function renderNativeProductCatalog() {
-    const host=$("nativeProductCatalog"),search=$("nativeProductSearch"),count=$("nativeProductCatalogCount");
-    if(!host||!search||!count)return;
-    const query=search.value.trim().toLocaleLowerCase("ar");
-    const rows=standModelLibrary.filter(item=>[item.name,item.category,item.description].join(" ").toLocaleLowerCase("ar").includes(query));
-    count.textContent="الموديلات المتاحة: "+rows.length+" من "+standModelLibrary.length+" — اضغط على أي موديل لفتحه مباشرة في مساحة 3D.";
+    const host=$("nativeProductCatalog"),search=$("nativeProductSearch"),count=$("nativeProductCatalogCount"),familySelect=$("nativeProductFamily");
+    if(!host||!search||!count||!familySelect)return;
+    const query=search.value.trim().toLocaleLowerCase("ar"),family=familySelect.value;
+    const rows=standModelLibrary.filter(item=>(family==="all"||productFamily(item)===family)&&[item.name,item.category,item.description].join(" ").toLocaleLowerCase("ar").includes(query));
+    const familyNames={stands:"الاستاندات وتجهيز المحلات",aircraft:"الطائرات والدرون",cars:"السيارات",toys:"الألعاب والروبوتات"};
+    count.textContent="المعروض: "+rows.length+" من "+standModelLibrary.length+" — القسم: "+(family==="all"?"كل الأقسام":familyNames[family])+". الأبعاد التالية غلاف هندسي محسوب من قطع النموذج الحالية، وليست أبعاد مصنع معتمدة.";
     host.replaceChildren();
     rows.forEach(template=>{
       const card=document.createElement("article");card.className="native-product-card";
-      const category=document.createElement("span");category.className="native-product-category";category.textContent=template.category;
+      const category=document.createElement("span");category.className="native-product-category";category.textContent=familyNames[productFamily(template)]+" • "+template.category;
       const title=document.createElement("strong");title.className="native-product-title";title.textContent=template.name;
+      const dims=productEnvelope(template);
+      const envelope=document.createElement("span");envelope.className="native-product-detail";envelope.textContent="الغلاف الحالي: "+dims[0]+" × "+dims[1]+" × "+dims[2]+" مم (عرض × ارتفاع × عمق)";
       const detail=document.createElement("span");detail.className="native-product-detail";detail.textContent=template.parts.length+" جزء — "+template.description;
       const open=document.createElement("button");open.type="button";open.className="button button-primary native-product-open";open.textContent="فتح في الرسم ثلاثي الأبعاد";
       open.addEventListener("click",()=>{
@@ -1250,9 +1270,9 @@
         host.querySelectorAll(".native-product-card").forEach(node=>node.classList.remove("active"));
         card.classList.add("active");
       });
-      card.append(category,title,detail,open);host.appendChild(card);
+      card.append(category,title,envelope,detail,open);host.appendChild(card);
     });
-    if(!rows.length){const empty=document.createElement("p");empty.className="catalog-footnote";empty.textContent="مفيش منتج مطابق لكلمة البحث.";host.appendChild(empty);}
+    if(!rows.length){const empty=document.createElement("p");empty.className="catalog-footnote";empty.textContent="مفيش منتج مطابق للقسم أو كلمة البحث.";host.appendChild(empty);}
   }
   async function importPhase2ProductFile(file) {
     const status=$("phase2ProductStatus");
