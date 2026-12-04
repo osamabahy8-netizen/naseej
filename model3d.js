@@ -114,6 +114,30 @@
     else if(w>=h&&w>=d)geometry.applyMatrix4(new THREE.Matrix4().set(0,0,1,0,1,0,0,0,0,1,0,0,0,0,0,1));
     return geometry;
   }
+  function perforatedGondolaUprightGeometry(width,height,depth,slotPitch=50){
+    const faceT=Math.max(2,Math.min(3,width*.08)),sideT=Math.max(2,Math.min(3,depth*.08));
+    const faceW=width-sideT*2;
+    const shape=new THREE.Shape();
+    shape.moveTo(-faceW/2,0);shape.lineTo(faceW/2,0);shape.lineTo(faceW/2,height);shape.lineTo(-faceW/2,height);shape.closePath();
+    const slotW=Math.max(5,width*.22),slotH=Math.max(16,height*.014);
+    for(let y=slotPitch/2;y<height-slotH/2;y+=slotPitch){
+      const hole=new THREE.Path();
+      hole.moveTo(-slotW/2,y-slotH/2);hole.lineTo(slotW/2,y-slotH/2);hole.lineTo(slotW/2,y+slotH/2);hole.lineTo(-slotW/2,y+slotH/2);hole.closePath();
+      shape.holes.push(hole);
+    }
+    const face=new THREE.ExtrudeGeometry(shape,{depth:faceT,bevelEnabled:false,curveSegments:1});
+    face.translate(0,0,-depth/2);
+    const sideA=new THREE.BoxGeometry(sideT,height,depth);
+    const sideB=new THREE.BoxGeometry(sideT,height,depth);
+    return {face,sideA,sideB,sideT,faceT};
+  }
+  function addGondolaHookGeometry(add,w,h,d,x,y,z,material){
+    const radius=Math.max(8,h*.38),rod=Math.max(3,Math.min(w,h)*.16);
+    const pts=[new THREE.Vector3(0,0,0),new THREE.Vector3(0,-h*.2,0),new THREE.Vector3(0,-h*.62,0),new THREE.Vector3(0,-h*.86,d*.18),new THREE.Vector3(0,-h*.78,d*.4)];
+    const curve=new THREE.CatmullRomCurve3(pts);
+    add(new THREE.TubeGeometry(curve,24,rod,8,false),material,x,y+h*.5,z);
+    add(new THREE.BoxGeometry(Math.max(rod*2,w*.55),Math.max(rod*2,h*.18),Math.max(rod*2,d*.18)),material,x,y+h*.9,z-d*.1);
+  }
   function roundedPanel(width,height,depth,radius){
     return new THREE.BoxGeometry(width,height,depth,2,2,1);
   }
@@ -156,12 +180,26 @@
     const fuselage=/جسم الطائرة/.test(label);
     const wing=/جناح/.test(label)||/ذيل أفقي/.test(label);
     const fin=/ذيل رأسي/.test(label);
-    const prop=/مروحة/.test(label)&&plane;
+    const prop=/مروحة/.test(label)&&plane;\n    const gondolaPost=/قائم مثقب/.test(profile)||/قائم مثقب/.test(label);\n    const gondolaShelf=/رف سوبر ماركت|رف أمامي|رف خلفي/.test(label);\n    const gondolaHook=/خطاف جندولا/.test(profile)||/خطاف جندولا/.test(label);
     const add=(geometry,material,px=x,py=y+h/2,pz=z,rx=0,ry=0,rz=0)=>{
       const mesh=new THREE.Mesh(geometry,material);mesh.position.set(px,py,pz);mesh.rotation.set(rx,ry,rz);
       mesh.userData.objectId=o.id;mesh.castShadow=true;mesh.receiveShadow=true;applyBlueprintMesh(mesh);group.add(mesh);api.meshes.push(mesh);return mesh;
     };
-    if(/هليكوبتر|دوار|ريشة دوار|عمود الدوار|ذراع ذيل/.test(label)&&addHeliPart(o,add,w,h,d,x,y,z,partMaterial)){}else if(fuselage){
+    if(gondolaPost){
+      const g=perforatedGondolaUprightGeometry(w,h,d,Math.max(35,Number(o.slotPitch)||50));
+      const steel=partMaterial(o.color||"#aeb8c2",.72,.28);
+      add(g.face,steel,x,y,z);
+      add(g.sideA,steel,x-w/2+g.sideT/2,y+h/2,z);
+      add(g.sideB,steel,x+w/2-g.sideT/2,y+h/2,z);
+    }else if(gondolaShelf){
+      const steel=partMaterial(o.color||"#aeb8c2",.7,.3);
+      add(new THREE.BoxGeometry(w,Math.max(2,h*.72),d),steel,x,y+h*.36,z);
+      add(new THREE.BoxGeometry(w,Math.max(5,h*.5),Math.max(3,d*.045)),steel,x,y+h*.72,z+d*.48);
+      add(new THREE.BoxGeometry(w,Math.max(3,h*.28),Math.max(3,d*.035)),steel,x,y+h*.12,z-d*.48);
+      add(new THREE.BoxGeometry(w*.88,Math.max(3,h*.3),Math.max(3,d*.035)),steel,x,y+h*.18,z-d*.38);
+    }else if(gondolaHook){
+      addGondolaHookGeometry(add,w,h,d,x,y,z,partMaterial("#d94848",.55,.28));
+    }else if(/هليكوبتر|دوار|ريشة دوار|عمود الدوار|ذراع ذيل/.test(label)&&addHeliPart(o,add,w,h,d,x,y,z,partMaterial)){}else if(fuselage){
       const length=Math.max(w,d),radius=Math.max(8,Math.min(h,d)*.48);
       const points=[new THREE.Vector2(2,-length/2),new THREE.Vector2(radius*.42,-length*.44),new THREE.Vector2(radius*.82,-length*.30),new THREE.Vector2(radius,-length*.08),new THREE.Vector2(radius*.94,length*.22),new THREE.Vector2(radius*.62,length*.40),new THREE.Vector2(2,length/2)];
       const g=new THREE.LatheGeometry(points,32);g.rotateX(Math.PI/2);
