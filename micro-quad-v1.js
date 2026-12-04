@@ -96,6 +96,18 @@
         battery.x, battery.y + battery.height / 2 + 1, battery.z + battery.depth * .28,
         battery.width + 4, 1.5, 2, "#c4a76c",
         { componentSpec: "مجرى بصري قابل للتعديل؛ لم يعتمد ميكانيكيًا" });
+      add("battery-tray", "صينية دعم البطارية", "box",
+        battery.x, battery.y - battery.height / 2 - 1.1, battery.z,
+        battery.width + 5, 1.6, battery.depth + 5, "#52677b",
+        { componentSpec: "صينية بارامترية مبنية على غلاف البطارية المدخل؛ يلزم فحص خلوصها من لوحة الطيران والجسم" });
+      [-1,1].forEach((side)=>{
+        add("battery-rail-"+(side<0?"left":"right"), "حاجز جانبي لصينية البطارية", "box",
+          battery.x + side*(battery.width/2 + 1.5),
+          battery.y - battery.height/2 + 1,
+          battery.z,
+          1.5, battery.height + 2, battery.depth + 5, "#40566b",
+          { componentSpec: "حاجز جانبي بارامتري؛ الأبعاد والسماحات تحتاج تحققًا ماديًا" });
+      });
     }
     positions.forEach(p=>{
       const angle=Math.atan2(p.z,p.x)*180/Math.PI;
@@ -105,6 +117,9 @@
         {ry:-angle,material:"دعامة مطبوعة/مركبة قيد الاختيار",componentSpec:"دعامة جذرية عريضة مرئية؛ السمك ونصف قطر الانتقال يحتاجان مراجعة إنشائية"});
       add("arm-fillet-"+p.key,"انتقال مقوس بين الذراع والجسم "+p.key,"micro-body",p.x*.16,0,p.z*.16,16,5,13,"#35495d",
         {ry:-angle,componentSpec:"كتلة انتقال مرئية لتوضيح اتصال الذراع؛ ليست تحليل إجهاد أو شكل تصنيع نهائي"});
+      add("arm-underbrace-"+p.key,"دعامة سفلية للذراع "+p.key,"box",
+        p.x*.43,-4.1,p.z*.43,27,1.8,7,"#40566b",
+        {ry:-angle,componentSpec:"دعامة سفلية مرئية لتقوية التمثيل الهندسي؛ السمك وطريقة الربط غير معتمدين إنشائيًا"});
     });
     positions.forEach(p=>{
       const k=p.key;
@@ -141,7 +156,7 @@
       nominalBladeToGuardClearance: SPEC.nominalBladeToGuardClearance,
       nominalAdjacentGuardGap: SPEC.nominalAdjacentGuardGap,
       clearanceBasis: "Nominal 2D circular-envelope calculation only; excludes runout, flex, manufacturing tolerance and dynamic deflection",
-      batteryEnvelope: (() => { const batteryPart = list.find((part) => part.id === "mq1-battery-envelope"); return batteryPart ? { modeled: true, dimensionsMm: [batteryPart.w, batteryPart.h, batteryPart.d], placementMm: [batteryPart.x, batteryPart.y, batteryPart.z] } : { modeled: false, status: "not selected; supply width, height, depth, x, y and z in mm" }; })(),
+      batteryEnvelope: (() => { const batteryPart = list.find((part) => part.id === "mq1-battery-envelope"); return batteryPart ? { modeled: true, dimensionsMm: [batteryPart.w, batteryPart.h, batteryPart.d], placementMm: [batteryPart.x, batteryPart.y, batteryPart.z], trayCount: list.filter((part) => part.id === "mq1-battery-tray").length, railCount: list.filter((part) => /^mq1-battery-rail-(left|right)$/.test(part.id)).length, strapGuideCount: list.filter((part) => /^mq1-battery-strap-(front|rear)$/.test(part.id)).length } : { modeled: false, status: "not selected; supply width, height, depth, x, y and z in mm" }; })(),
       flightController: Object.assign({}, SPEC.flightController),
       flightControllerFootprintFit: {
         bodyWidthMarginEachSide: (34 - SPEC.flightController.boardWidth) / 2,
@@ -149,7 +164,7 @@
         nominalFootprintFitsBody: SPEC.flightController.boardWidth <= 34 && SPEC.flightController.boardDepth <= 43,
         mountingHolesImplemented: false
       },
-      motorMountStatus: SPEC.motorMount.status,
+      armUnderbraceCount: list.filter((part) => /^mq1-arm-underbrace-(FL|FR|RL|RR)$/.test(part.id)).length,\n      motorMountStatus: SPEC.motorMount.status,
       flightControllerMount: {
         modeled: true,
         boardEnvelopeMm: [SPEC.flightController.boardWidth, 1.6, SPEC.flightController.boardDepth],
