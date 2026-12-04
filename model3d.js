@@ -169,7 +169,8 @@
     }
     return false;
   }
-  function sideSignForGondola(z){return z<0?-1:1;}\n  function buildPart(o){
+  function sideSignForGondola(z){return z<0?-1:1;}
+  function buildPart(o){
     const group=new THREE.Group(),label=String(o.label||""),profile=String(o.profile||"");
     const w=Math.max(2,Number(o.w)||20),h=Math.max(2,Number(o.h)||20),d=Math.max(2,Number(o.d)||20);
     const x=Number(o.x)||0,y=Number(o.y)||0,z=Number(o.z)||0;
