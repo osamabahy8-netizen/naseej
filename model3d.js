@@ -5,6 +5,27 @@
   function makeMaterial(color,selected){
     return new THREE.MeshStandardMaterial({color:color||"#c49a55",metalness:.58,roughness:.27,emissive:selected?new THREE.Color("#123c58"):new THREE.Color("#000000"),emissiveIntensity:selected ? .55 : 0});
   }
+  function applyBlueprintMesh(mesh){
+    if(!mesh||!mesh.isMesh||!mesh.geometry||mesh.userData.blueprintOverlay)return;
+    const materials=Array.isArray(mesh.material)?mesh.material:[mesh.material];
+    materials.forEach(material=>{
+      if(!material)return;
+      material.transparent=true;
+      material.opacity=Math.min(Number.isFinite(material.opacity)?material.opacity:1,.18);
+      material.depthWrite=false;
+      material.needsUpdate=true;
+    });
+    mesh.renderOrder=1;
+    const wireGeometry=new THREE.WireframeGeometry(mesh.geometry);
+    const wireMaterial=new THREE.LineBasicMaterial({color:"#42cfff",transparent:true,opacity:.78,depthTest:true,depthWrite:false,toneMapped:false});
+    const wire=new THREE.LineSegments(wireGeometry,wireMaterial);
+    wire.name="NaseejBlueprintWireframe";
+    wire.scale.setScalar(1.0015);
+    wire.renderOrder=2;
+    wire.raycast=()=>{};
+    mesh.add(wire);
+    mesh.userData.blueprintOverlay=true;
+  }
   function clearGroup(group){
     while(group.children.length){
       const child=group.children[group.children.length-1];
@@ -121,7 +142,7 @@
     const prop=/مروحة/.test(label)&&plane;
     const add=(geometry,material,px=x,py=y+h/2,pz=z,rx=0,ry=0,rz=0)=>{
       const mesh=new THREE.Mesh(geometry,material);mesh.position.set(px,py,pz);mesh.rotation.set(rx,ry,rz);
-      mesh.userData.objectId=o.id;mesh.castShadow=true;mesh.receiveShadow=true;group.add(mesh);api.meshes.push(mesh);return mesh;
+      mesh.userData.objectId=o.id;mesh.castShadow=true;mesh.receiveShadow=true;applyBlueprintMesh(mesh);group.add(mesh);api.meshes.push(mesh);return mesh;
     };
     if(/هليكوبتر|دوار|ريشة دوار|عمود الدوار|ذراع ذيل/.test(label)&&addHeliPart(o,add,w,h,d,x,y,z,partMaterial)){}else if(fuselage){
       const length=Math.max(w,d),radius=Math.max(8,Math.min(h,d)*.48);
@@ -285,7 +306,7 @@
     if(api.externalRoot)clearGroup(api.externalRoot);
     api.externalRoot.add(group);
     api.externalMeshes=[];
-    group.traverse(node=>{if(node.isMesh)api.externalMeshes.push(node);});
+    group.traverse(node=>{if(node.isMesh){applyBlueprintMesh(node);api.externalMeshes.push(node);}});
     api.bounds=new THREE.Box3().setFromObject(api.root);
     api.bounds.union(new THREE.Box3().setFromObject(api.externalRoot));
     if(api.bounds.isEmpty()){api.objectCenter.set(0,150,0);api.maxDim=600;}
