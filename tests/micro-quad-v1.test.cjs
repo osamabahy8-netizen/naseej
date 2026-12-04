@@ -35,13 +35,14 @@ test("motor centers preserve 75 mm diagonal spacing", () => {
   assert.ok(Math.abs(distance - 75) < 1e-9);
 });
 
-test("ducts are represented as rings and electronics are deliberately omitted", () => {
+test("ducts, arms, motor pads and the flight controller are represented", () => {
   const parts = api.buildParts();
   assert.equal(parts.filter((part) => part.type === "torus").length, 4);
   assert.equal(parts.filter((part) => part.type === "micro-arm").length, 4);
   assert.equal(parts.filter((part) => part.type === "micro-body").length, 2);
   assert.equal(parts.filter((part) => part.id.startsWith("mq1-motor-pad-")).length, 4);
-  assert.equal(parts.some((part) => /F4|بطارية|مستقبل/.test(part.label)), false);
+  assert.equal(parts.some((part) => part.id === "mq1-fc-pcb"), true);
+  assert.equal(parts.some((part) => part.id === "mq1-battery-envelope"), false);
 });
 
 test("nominal propeller-to-guard and adjacent-guard clearances are positive", () => {
@@ -138,4 +139,22 @@ test("parametric battery assembly includes tray, two rails and two strap guides"
   assert.equal(report.batteryEnvelope.trayCount, 1);
   assert.equal(report.batteryEnvelope.railCount, 2);
   assert.equal(report.batteryEnvelope.strapGuideCount, 2);
+});
+
+test("AIO electronic package placeholders are present and explicitly provisional", () => {
+  const parts = api.buildParts();
+  const report = api.validateParts(parts);
+  assert.equal(report.electronicPlaceholderCount, 5);
+  assert.ok(parts.filter((part) => part.id.startsWith("mq1-fc-") && part.id.endsWith("-placeholder"))
+    .every((part) => /تمثيلي|تمثيل/.test(part.componentSpec)));
+});
+
+test("four motors have three visual phase leads each, routed in two segments", () => {
+  const parts = api.buildParts();
+  const report = api.validateParts(parts);
+  assert.equal(report.motorPhaseLeadCount, 12);
+  assert.equal(report.motorPhaseLeadSegmentCount, 24);
+  assert.equal(parts.filter((part) => /^mq1-wire-(FL|FR|RL|RR)-[123]-(arm|center)$/.test(part.id)).length, 24);
+  assert.ok(parts.filter((part) => part.id.startsWith("mq1-wire-"))
+    .every((part) => /توضيحي فقط/.test(part.componentSpec)));
 });
