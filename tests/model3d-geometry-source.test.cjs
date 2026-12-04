@@ -56,7 +56,10 @@ test("Type B gondola upright is a hollow slotted mesh, not a blue decorative tex
   assert.match(source, /shape\.holes\.push\(hole\)/);
   assert.match(source, /const gondolaPost=/);
   assert.match(source, /sideA/);
-  assert.match(source, /sideB/);\n  assert.match(source, /const back=new THREE\.BoxGeometry\(faceW,height,faceT\)/);\n  assert.match(source, /add\(g\.back,steel/);
+  assert.match(source, /sideB/);
+  assert.match(source, /const back=new THREE\.BoxGeometry\(faceW,height,faceT\)/);
+  assert.match(source, /return \{face,sideA,sideB,back,sideT,faceT\}/);
+  assert.match(source, /add\(g\.back,steel/);
 });
 
 test("Type B gondola shelves, brackets and hooks have separate geometry paths", () => {
