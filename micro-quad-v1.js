@@ -182,7 +182,11 @@
         nominalFootprintFitsBody: SPEC.flightController.boardWidth <= 34 && SPEC.flightController.boardDepth <= 43,
         mountingHolesImplemented: false
       },
-      armUnderbraceCount: list.filter((part) => /^mq1-arm-underbrace-(FL|FR|RL|RR)$/.test(part.id)).length,\n      motorMountStatus: SPEC.motorMount.status,
+      armUnderbraceCount: list.filter((part) => /^mq1-arm-underbrace-(FL|FR|RL|RR)$/.test(part.id)).length,
+      motorPhaseLeadSegmentCount: list.filter((part) => /^mq1-wire-(FL|FR|RL|RR)-[123]-(arm|center)$/.test(part.id)).length,
+      motorPhaseLeadCount: list.filter((part) => /^mq1-wire-(FL|FR|RL|RR)-[123]-arm$/.test(part.id)).length,
+      electronicPlaceholderCount: list.filter((part) => /^mq1-fc-(mcu|gyro|power|usb|power-connector)-placeholder$/.test(part.id)).length,
+      motorMountStatus: SPEC.motorMount.status,
       flightControllerMount: {
         modeled: true,
         boardEnvelopeMm: [SPEC.flightController.boardWidth, 1.6, SPEC.flightController.boardDepth],
