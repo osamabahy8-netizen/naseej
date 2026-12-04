@@ -39,7 +39,7 @@ test("ducts, arms, motor pads and the flight controller are represented", () => 
   const parts = api.buildParts();
   assert.equal(parts.filter((part) => /^mq1-duct-(FL|FR|RL|RR)$/.test(part.id) && part.type === "torus").length, 4);
   assert.equal(parts.filter((part) => part.type === "micro-arm").length, 4);
-  assert.equal(parts.filter((part) => part.type === "micro-body").length, 2);
+  assert.equal(parts.filter((part) => part.id === "mq1-body-shell" || part.id === "mq1-body-top").length, 2);
   assert.equal(parts.filter((part) => part.id.startsWith("mq1-motor-pad-")).length, 4);
   assert.equal(parts.some((part) => part.id === "mq1-fc-pcb"), true);
   assert.equal(parts.some((part) => part.id === "mq1-battery-envelope"), false);
